@@ -4,6 +4,8 @@ A mod manager inside Attack on Quest PCVR 0.5.0: get mods, update them, switch t
 
 **Credit:** the idea comes from [AoQ Mod Manager](https://github.com/TreyoDev/AoQPCVRModManager) and [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is written from scratch. The one file by Treyo in it is `ModMenuBridge.cs`, which he offers to all mods. How the game's own menu is put together was learned from his code too.
 
+**Get the game:** [Attack on Quest PCVR on itch.io](https://aoq.itch.io/attack-on-quest) (free, made by AoQ). You need `AoQ_PCVR_v0_5_0.zip`.
+
 ## Install
 You only install this. It gets DoggoLeveling and its maps, and keeps itself and them up to date.
 
