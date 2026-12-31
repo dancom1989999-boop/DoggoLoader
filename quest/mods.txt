@@ -5,10 +5,10 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, bosses, a dungeon, games and more. Hold X to open it.
-version = 1.97.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/b25733d7c7e3d8ef820dd0ff5d5d4ee39a16d937/libdoggoleveling.so
-sha256 = f40f3cc3a87d8d81e910545b576d3198efef83231c5bfbf4fa352756f0e7488b
-size = 90591880
+version = 1.98.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/86d47764f0e70314b65835027f714fd153d22eb5/libdoggoleveling.so
+sha256 = 7f718e40a917e80f087d0a8b4286e26f35a830a5f305a04b15eaf363d5bf7952
+size = 52178648
 comes = yes
 
 [doggomaps.pak]
@@ -26,9 +26,9 @@ needs = libdoggoleveling.so
 name = Doggo Loader
 author = doggo
 about = This menu. Gets mods and keeps them up to date.
-version = 1.0.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/10d7cfddf26d5e6d6f5c12e1c3f7a0e65b64a8c4/quest/libdoggo_loader.so
-sha256 = 495f23595f698f62c3d8a2ed79e660a39c5660ba8c4cd63ac9f0bfb73292b288
-size = 5431668
+version = 1.0.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/c61ede57511fdb943e7fb72e9278e3829c4e4228/quest/libdoggo_loader.so
+sha256 = 69358927cf2c23ebfee7e23288b986d2373827dbb76bbb81ed55937e53e8a603
+size = 5432196
 kept = yes
-news = Fixed: you could not walk any more after the menu closed.
+news = DoggoLeveling asks about its own updates again: Doggo Loader does not update it by itself any more.

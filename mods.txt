@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 1.97.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/59e0749996eb56b355437ea080512a1eb9862934/DoggoLeveling-1.97.0.zip
-sha256 = ef03abb66d3a2d0ac8121884b7e2d3256f672c2d33c4c34e20f54330801db59e
-size = 82901074
+version = 1.98.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/0d1d3d4622240db781cd84d260508dc585db1202/DoggoLeveling-1.98.0.zip
+sha256 = acfff9ec3625898488d7486c0a6070bceeaed1bac35d9bf2d899db0cc86c6d82
+size = 45424861
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Three giants on one orange flare, and the Smiling Titan.
+news = The mod is five parts now, and the shop capes are repainted.
 
 [doggo.aoq.maps]
 name = Doggo Maps
@@ -37,7 +37,7 @@ author = doggo
 about = Get mods, keep them up to date and change their settings in the game.
 version = 1.4.4
 url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.4.4.zip
-sha256 = 29ab79ddfa302963e8bdd7405d2d398b73908d32ed37aecbf6cc912f17ce40a2
-size = 3124768
+sha256 = a404bda16088625a7a85b2b1e948692a5a1a8ca3dbb350774758a67ced9d35c7
+size = 3129200
 dll = DoggoLoader.dll
 news = DoggoLeveling asks about its own updates again: Doggo Loader does not update it by itself any more.
