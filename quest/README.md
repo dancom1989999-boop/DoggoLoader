@@ -9,7 +9,7 @@ A mod manager inside Attack on Quest 0.5.0 on the Meta Quest: get mods, update t
 **Credit:** the idea comes from [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is its own mod with its own code. `modapi.h`, which his loader offers to all mods, and the hook files come from his project.
 
 ## Install
-Pick one. Both get DoggoLeveling and its maps by themselves, and keep them up to date.
+Pick one. Both get DoggoLeveling and its maps by themselves the first time. After that DoggoLeveling asks you in the game when there is a new version.
 
 * **Option 1: the patched game.** The easiest: Doggo Loader is in it already.
 * **Option 2: Treyo's patched game.** If you have it and want to keep his loader.
@@ -51,7 +51,9 @@ Copy the `.so` file of the mod into `DCIM/AoQMods/mods/` on the headset and star
 * **DoggoLeveling** is always the first mod on the side.
 
 ## Updates
-Doggo Loader, DoggoLeveling and Doggo Maps load new versions by themselves while you play. You have them the next time you start the game. If a new version does not start, the one before comes back. You can switch this off in *Settings*. DoggoLeveling may still ask about an update itself too.
+Doggo Loader loads its own new versions by itself while you play. You have them the next time you start the game. If a new version does not start, the one before comes back. You can switch this off in *Settings*.
+
+DoggoLeveling and Doggo Maps come by themselves the first time only. Doggo Loader does not update them by itself: DoggoLeveling opens its own window when there is a new version. You can still press *Update* for them on the page *Updates*.
 
 ## If it doesn't work
 * **The game does not install:** the normal game is still on the headset. Do step 3 of option 1 first.

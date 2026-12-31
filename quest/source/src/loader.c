@@ -37,7 +37,7 @@ static const char defaults[] =
     "    {\"key\":\"Size\",\"type\":\"float\",\"value\":1.0,\"description\":\"How big the menu is in front of you, from 0.5 to 1.5.\"},\n"
     "    {\"key\":\"SizeOnYourHand\",\"type\":\"float\",\"value\":0.32,\"description\":\"How big the menu is on your hand, from 0.16 to 0.6.\"},\n"
     "    {\"key\":\"UpdatesItself\",\"type\":\"bool\",\"value\":true,\"description\":\"Doggo Loader loads its own new versions. They are there the next time you start the game.\"},\n"
-    "    {\"key\":\"KeepDoggoLeveling\",\"type\":\"bool\",\"value\":true,\"description\":\"Gets DoggoLeveling and its maps, and their new versions, by itself.\"}\n"
+    "    {\"key\":\"KeepDoggoLeveling\",\"type\":\"bool\",\"value\":true,\"description\":\"Gets DoggoLeveling and its maps the first time. After that DoggoLeveling asks you itself when there is a new version.\"}\n"
     "  ]\n}\n";
 
 /// Is this library in the game? By the names of what is in its memory, because every loader puts mods somewhere else.

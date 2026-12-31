@@ -7,7 +7,7 @@ A mod manager inside Attack on Quest PCVR 0.5.0: get mods, update them, switch t
 **Credit:** the idea comes from [AoQ Mod Manager](https://github.com/TreyoDev/AoQPCVRModManager) and [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is written from scratch. The one file by Treyo in it is `ModMenuBridge.cs`, which he offers to all mods. How the game's own menu is put together was learned from his code too.
 
 ## Install
-You only install the game and this. Doggo Loader gets DoggoLeveling and its maps by itself, and keeps everything up to date.
+You only install the game and this. Doggo Loader gets DoggoLeveling and its maps by itself, and keeps itself up to date. DoggoLeveling asks you in the game when it has a new version.
 
 1. **Get the game.** Download `AoQ_PCVR_v0_5_0.zip` from [Attack on Quest on itch.io](https://aoq.itch.io/attack-on-quest) (free, made by AoQ). Right-click it, *Extract All*. Have you got the game already? Go to step 2.
 2. **Start the game once without mods.** Open the game's folder and start `AttackOnQuest.exe`. When you are in the main menu and it works, close the game.
@@ -39,12 +39,12 @@ Do you only want DoggoLeveling, without Doggo Loader? Do [option 2](#option-2-on
 You keep it, whichever you pick. BepInEx is there already.
 
 #### Option 1: Doggo Loader and DoggoLeveling
-Doggo Loader gets DoggoLeveling and its maps, and new versions load by themselves.
+Doggo Loader gets DoggoLeveling and its maps the first time. After that DoggoLeveling asks you in the game when there is a new version.
 
 1. **[Download DoggoLoader.zip](../../raw/main/DoggoLoader.zip)**.
 2. Close the game if it is running. Open the game's folder, the one with `AttackOnQuest.exe` in it.
 3. Open `DoggoLoader.zip` and drag the `BepInEx` folder in it into the game's folder. If Windows asks to replace files, say yes. Your other mods stay.
-4. Start the game and wait until it says that the mods are ready. If you have DoggoLeveling and its maps already and they are up to date, there is nothing to wait for.
+4. Start the game and wait until it says that the mods are ready. If you have DoggoLeveling and its maps already, there is nothing to wait for.
 5. Close the game and start it again. Done!
 
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** in the game's menu and then the **Doggo Loader** tab in Treyo's menu. With his old version 1 there is a button **Doggo mods** in the game's menu instead.
@@ -65,7 +65,9 @@ No Doggo Loader. Treyo's menu stays your only mod manager.
 * **Tabs on the side:** **DoggoLeveling** is always the first. Every other mod you install that has settings gets its own tab below it. A mod's tab can be switched off on its page.
 
 ## Updates
-Doggo Loader keeps itself up to date: when the game starts it looks at this page, loads new versions of itself, DoggoLeveling and Doggo Maps in the background, and has them the next time you start the game. If that version does not start, the one before comes back. *Settings*, **Doggo loader updates itself** and **Keep doggo leveling** switch it off. If you remove DoggoLeveling it stays away.
+Doggo Loader keeps itself up to date: when the game starts it looks at this page, loads its own new version in the background, and has it the next time you start the game. If that version does not start, the one before comes back. *Settings*, **Doggo loader updates itself** switches it off.
+
+DoggoLeveling and Doggo Maps come by themselves the first time only. Doggo Loader does not update them: DoggoLeveling opens its own window when there is a new version, and you tick there what you want. *Settings*, **Keep doggo leveling** switches the first install off. If you remove DoggoLeveling it stays away.
 
 Changes to mods happen the next time the game starts. If a new version does not start, the version before comes back.
 

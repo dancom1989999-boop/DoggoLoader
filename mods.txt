@@ -1,41 +1,43 @@
 # The mod list of Doggo Loader. One [id] for each mod, then key = value.
 # id: the GUID in the mod's BepInPlugin line.   version, url (https, a zip), sha256 and size (bytes) of that zip: all needed.
 # needs: other ids with commas between them, with >=1.2.3 if it has to be new enough.   dll: the name of its file.
-# updatesitself = yes: the mod has its own update window, so Doggo Loader only installs it the first time.
-# kept = yes: comes along with Doggo Loader and is kept up to date by it. Only for ids that start with doggo.
+# updatesitself = yes: the mod has its own update window and asks about new versions itself. Doggo Loader never updates it.
+# comes = yes: comes along with Doggo Loader the first time. kept = yes: that, and Doggo Loader keeps it up to date too. Both only for ids that start with doggo.
 # The addresses point at one fixed version on GitHub, so they go on working when a new zip is put there.
 
 [doggo.aoq.leveling]
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 1.96.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/96b17c73d4d8413fee8dd548cf98e27a65ea68fb/DoggoLeveling-1.96.0.zip
-sha256 = 14affba79dfafc935b630480bc3a649e2b0fdb3840294384d6dfab8d67784f70
-size = 72943069
+version = 1.97.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/59e0749996eb56b355437ea080512a1eb9862934/DoggoLeveling-1.97.0.zip
+sha256 = ef03abb66d3a2d0ac8121884b7e2d3256f672c2d33c4c34e20f54330801db59e
+size = 82901074
 dll = DoggoLeveling.dll
-kept = yes
-news = Two new looks for Crystal Caverns, better hitboxes and a fixed wall in Shiganshina.
+comes = yes
+updatesitself = yes
+news = Three giants on one orange flare, and the Smiling Titan.
 
 [doggo.aoq.maps]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 1.86.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/96b17c73d4d8413fee8dd548cf98e27a65ea68fb/DoggoMaps-1.86.0.zip
-sha256 = 2b142f0c960374f5f74840548309d41efe9f1075da0e8f951b4bb673b618c6e0
-size = 69635156
+version = 1.86.1
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/59e0749996eb56b355437ea080512a1eb9862934/DoggoMaps-1.86.1.zip
+sha256 = 4f85caa10bcb8cb57311d42cf008a5a94de00ab95594712e79bf733ab11c45bb
+size = 69689199
 dll = DoggoMaps.dll
 needs = doggo.aoq.leveling>=1.84.0
-kept = yes
+comes = yes
+updatesitself = yes
 
 [doggo.aoq.loader]
 name = Doggo Loader
 author = doggo
 about = Get mods, keep them up to date and change their settings in the game.
-version = 1.4.3
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.4.3.zip
-sha256 = d0a5496e6a4c05f4f55eaa9d94a33ec12345fd4bf5147146314751f6c09389e1
-size = 3127234
+version = 1.4.4
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.4.4.zip
+sha256 = 29ab79ddfa302963e8bdd7405d2d398b73908d32ed37aecbf6cc912f17ce40a2
+size = 3124768
 dll = DoggoLoader.dll
-news = Fixed: you could not walk any more after the menu closed.
+news = DoggoLeveling asks about its own updates again: Doggo Loader does not update it by itself any more.

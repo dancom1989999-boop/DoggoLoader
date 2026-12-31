@@ -2,7 +2,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#define VERSION "1.0.1"
+#define VERSION "1.0.2"
 #define SELF "libdoggo_loader.so"                            // sorts before the other Doggo mods, so it starts before them and can take back one that does not start
 #define LEVELING "libdoggoleveling.so"
 #ifndef BASE
@@ -12,7 +12,7 @@
 #define CONFIGS BASE "modconfigs/"
 #define OWN BASE "DoggoLoader/"
 
-typedef struct { char file[64], name[48], author[40], about[240], news[240], version[16], url[300], sha[65], needs[64]; unsigned size; int kept; } Item;      // file: its name in the folder mods
+typedef struct { char file[64], name[48], author[40], about[240], news[240], version[16], url[300], sha[65], needs[64]; unsigned size; int kept, comes; } Item;      // file: its name in the folder mods
 typedef struct { char file[64], name[48], author[40], about[240], version[16]; int on, set; } Mod;      // set: it has settings
 enum { V_BOOL, V_INT, V_FLOAT, V_TEXT };
 typedef struct { char key[64], about[200], text[200]; int kind; double num; } Setting;

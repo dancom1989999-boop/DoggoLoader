@@ -171,7 +171,7 @@ static void next_one(void)
     state = LOADING;
     if (!piece()) over("the game has no internet");
 }
-/// What comes by itself: the Doggo mods, and this loader.
+/// What comes by itself: this loader and its new versions, and the Doggo mods the first time. DoggoLeveling asks about its new versions in its own window (kept = yes in the list would load those here too).
 static void by_itself(void)
 {
     Setting o;
@@ -181,7 +181,7 @@ static void by_itself(void)
         int s = get_state(t), self = !strcmp(t->file, SELF);
         if (s == I_HERE || s == I_NEW || s == I_OFF) store_know(t->file);
         if (store_bad(t->file, t->version) || in(failed, failed_n, t->file)) continue;
-        if (self ? own && s == I_NEW : t->kept && keep_ && (s == I_NEW || (s == I_GET && !store_known(t->file)))) { get_item(t->file); n += !self; }
+        if (self ? own && s == I_NEW : keep_ && ((t->kept && s == I_NEW) || ((t->kept || t->comes) && s == I_GET && !store_known(t->file)))) { get_item(t->file); n += !self; }
     }
     if (n && !looked) menu_say("DoggoLeveling is being loaded. You can go on playing");
     looked = 1;

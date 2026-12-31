@@ -132,6 +132,7 @@ int list_read(const char *t, Item *out, int most, char *trouble, size_t tn)
                 F("name", name); F("author", author); F("about", about); F("news", news); F("version", version); F("url", url); F("needs", needs);
                 if (same(key, "sha256")) { plain(now.sha, sizeof now.sha, v, vl); for (char *c = now.sha; *c; c++) *c = (char)tolower((unsigned char)*c); }
                 if (same(key, "size")) now.size = (unsigned)strtoul(v, 0, 10);
+                if (same(key, "comes")) now.comes = vl == 3 && !strncasecmp(v, "yes", 3) && (!strncmp(now.file, "libdoggo", 8) || !strncmp(now.file, "doggo", 5));      // comes the first time, and then asks about new versions itself
                 if (same(key, "kept")) now.kept = vl == 3 && !strncasecmp(v, "yes", 3) && (!strncmp(now.file, "libdoggo", 8) || !strncmp(now.file, "doggo", 5));
 #undef F
             }
