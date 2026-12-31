@@ -1,0 +1,23 @@
+# The mods that Doggo Loader for Quest knows. The headset reads this list by itself.
+# url: always the exact commit, so that the file fits its sha256. kept = yes: comes and stays up to date by itself.
+
+[libdoggoleveling.so]
+name = DoggoLeveling
+author = doggo
+about = Levels, coins, perks, bosses, a dungeon, games and more. Hold X to open it.
+version = 1.96.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/c709d3d5749a4c9cea1d2ef454078c3b60dcd196/libdoggoleveling.so
+sha256 = 4b45146deb4e4f6fc95fe29b2b4e74234cca5a01c357663708cbebb4f70d91e6
+size = 76219020
+kept = yes
+
+[doggomaps.pak]
+name = Doggo Maps
+author = doggo
+about = The better maps of DoggoLeveling.
+version = 1.86.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/c709d3d5749a4c9cea1d2ef454078c3b60dcd196/doggomaps.pak
+sha256 = af7419cdb93136fb12258d709cff2eaffb2a27306d42562e714b32d6a91ff717
+size = 61723760
+kept = yes
+needs = libdoggoleveling.so
