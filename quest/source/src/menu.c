@@ -173,6 +173,38 @@ static void do_remove(long n)
 static void do_leveling_menu(long n) { (void)n; if (setting_put(LEVELING, "OpenMenu", "true")) close_menu(); else menu_say("Hold X to open it"); }
 static void wrote(int ok) { if (!ok) menu_say("It could not be saved"); refresh(); read_own(); }
 static void do_set_switch(long i) { if (i < set_n) wrote(setting_put(mod_file, sets[i].key, sets[i].num ? "false" : "true")); }
+
+// settings that do something are buttons. One that stays on is a switch after all
+static char pressed[140], switches[16][140];
+static double pressed_at;
+static int switch_n;
+static const char *whole(const Setting *s) { static char b[140]; snprintf(b, sizeof b, "%s/%s", mod_file, s->key); return b; }
+static void do_nothing(long n) { (void)n; }
+static int is_press(const Setting *s)
+{
+    if (!setting_presses(s)) return 0;
+    for (int i = 0; i < switch_n; i++) if (!strcmp(switches[i], whole(s))) return 0;
+    return !s->num || !strcmp(pressed, whole(s));            // on without a press: a switch that somebody left on
+}
+static void do_press(long i)
+{
+    if (i >= set_n) return;
+    snprintf(pressed, sizeof pressed, "%s", whole(&sets[i])); pressed_at = now_s();
+    int ok = setting_put(mod_file, sets[i].key, "true");
+    wrote(ok);
+}
+static void press_tick(double now)                           // some mods look into their file only now and then
+{
+    static double look;
+    if (!*pressed) return;
+    if (open_ && now >= look && *mod_file) { look = now + .4; set_n = settings_read(mod_file, sets, 40); }
+    if (now - pressed_at < 4) return;
+    char f[140]; snprintf(f, sizeof f, "%s", pressed); *pressed = 0;
+    char *k = strchr(f, '/'); Setting s;
+    if (!k) return;
+    *k++ = 0;
+    if (setting_get(f, k, &s) && s.num && switch_n < 16) { snprintf(switches[switch_n++], 140, "%s/%s", f, k); say("%s stays on, so it is shown as a switch", k); }
+}
 static float step_of(const Setting *s) { if (s->kind == V_INT) return 1; double a = fabs(s->num); return a < 1.5 ? .05f : a < 10 ? .5f : a < 100 ? 5 : 50; }
 static void do_set_step(long n)                              // which one, and more or less
 {
@@ -304,12 +336,15 @@ static float settings_of(float y)
         if (!strcmp(mod_file, SELF) && !strcmp(s->key, "OpenMenu")) continue;
         char name[100];
         snprintf(name, sizeof name, "%s", nice(s->key));
+        size_t len = strlen(name);
+        if (is_press(s) && len > 4 && (!strcmp(name + len - 4, " now") || !strcmp(name + len - 4, " Now"))) name[len - 4] = 0;
         Row r = row(y, -1, name, s->about, 1, 0, 0);
         float at = r.right;
         if (r.shown) {
             char t[80];
             for (size_t k = 0; ; k++) { t[k] = k < 60 ? s->text[k] == '<' ? ' ' : s->text[k] : 0; if (!t[k]) break; }
-            if (s->kind == V_BOOL) at = toggle(at, r.mid, s->num != 0, do_set_switch, i);
+            if (is_press(s)) at = s->num ? button_(at, r.mid, "..", do_nothing, 0, TILE, 130, 0) : button_(at, r.mid, "Run", do_press, i, GREENB, 130, 0);
+            else if (s->kind == V_BOOL) at = toggle(at, r.mid, s->num != 0, do_set_switch, i);
             else if (s->kind == V_TEXT) at = button(at, r.mid, *t ? cut(t, 30, F_BOLD, 330) : "(empty)", do_type, i);
             else {
                 at = button_(at, r.mid, "+", do_set_step, i * 2 + 1, TILE, 70, 1) + 6;
@@ -655,6 +690,7 @@ void menu_tick(float dt)
     static double held, next_find;
     double now = now_s();
     int x = game_button(X_BUTTON);
+    press_tick(now);
     if (!leveling_here && my.with) {                         // with DoggoLeveling there X opens that, and this comes along
         if (!x) held = 0; else if (held == 0) held = now; else if (held > 0 && now - held > .7) { held = -1; if (open_) close_menu(); else if (!open_menu()) say("the menu can't be shown here"); }
     }

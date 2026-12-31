@@ -49,6 +49,7 @@ Copy the `.so` file of the mod into `DCIM/AoQMods/mods/` on the headset and star
 * **Pointing:** with the right hand. **Scrolling:** the right stick, the arrows, or pull the bar between them. You don't walk while the menu is open.
 * **Dock / Float** (at the top): *Dock* puts the menu on your left hand. *Float* puts it in front of you, and you move it by the strip under it.
 * **DoggoLeveling** is always the first mod on the side.
+* Something that a mod does when you press it, like spawning a titan, has a **Run** button on the mod's page.
 
 ## Updates
 Doggo Loader loads its own new versions by itself while you play. You have them the next time you start the game. If a new version does not start, the one before comes back. You can switch this off in *Settings*.

@@ -2,7 +2,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#define VERSION "1.0.2"
+#define VERSION "1.0.3"
 #define SELF "libdoggo_loader.so"                            // sorts before the other Doggo mods, so it starts before them and can take back one that does not start
 #define LEVELING "libdoggoleveling.so"
 #ifndef BASE
@@ -40,4 +40,5 @@ void version_of(const char *file, char *out, size_t n);      // of a file in the
 int  settings_read(const char *file, Setting *out, int most);
 int  setting_get(const char *file, const char *key, Setting *out);
 int  setting_put(const char *file, const char *key, const char *value);      // value as it stands in the file: true, 1.5, or a text (then text = 1 adds the quotes)
+int  setting_presses(const Setting *s);                      // it does something: the mod does it when it is switched on, and switches it off again itself
 int  setting_text(const char *file, const char *key, const char *text);

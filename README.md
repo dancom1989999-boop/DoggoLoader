@@ -63,6 +63,7 @@ No Doggo Loader. Treyo's menu stays your only mod manager.
 * **Dock / Float** (at the top, in VR): *Dock* puts the menu on your left hand, and you point with the right one. *Float* puts it in front of you, and you move it by the strip under it: point at it and hold the trigger. It remembers which one you use. Sizes: *Settings*.
 * **Pointing:** only with the right hand, here and in the menu of DoggoLeveling. **Scrolling:** the right stick up and down, the arrows, or press and pull the bar between them. With both menus open the stick scrolls the one you point at. You don't walk while a menu is open.
 * **Tabs on the side:** **DoggoLeveling** is always the first. Every other mod you install that has settings gets its own tab below it. A mod's tab can be switched off on its page.
+* **A mod's page:** first the pages that the mod made itself, then **All settings**, then **On and off**. Something that a mod does when you press it, like spawning a titan, has a **Run** button.
 
 ## Updates
 Doggo Loader keeps itself up to date: when the game starts it looks at this page, loads its own new version in the background, and has it the next time you start the game. If that version does not start, the one before comes back. *Settings*, **Doggo loader updates itself** switches it off.

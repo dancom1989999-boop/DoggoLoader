@@ -251,6 +251,21 @@ int settings_read(const char *file, Setting *out, int most)
     free(b);
     return n;
 }
+static int has_words(const char *s, const char *words)
+{
+    for (; *s; s++) { size_t i = 0; while (words[i] && tolower((unsigned char)s[i]) == words[i]) i++; if (!words[i]) return 1; }
+    return 0;
+}
+int setting_presses(const Setting *s)
+{
+    static const char *says[] = { "(button", "button:", "resets itself", "resets to false", "sets itself back", "switches itself off", "turns itself off" };
+    size_t n = strlen(s->key);
+    if (s->kind != V_BOOL) return 0;
+    if (n > 3 && !strcmp(s->key + n - 3, "Now")) return 1;
+    if (!strncmp(s->about, "A button", 8)) return 1;
+    for (size_t i = 0; i < sizeof says / sizeof *says; i++) if (has_words(s->about, says[i])) return 1;
+    return 0;
+}
 int setting_get(const char *file, const char *key, Setting *out)
 {
     static Setting all[40];
