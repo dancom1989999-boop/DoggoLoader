@@ -17,7 +17,10 @@ You only install the game and this. Doggo Loader gets DoggoLeveling and its maps
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** (the button with the paw, under Scores) in the game's menu, or **F6** on the keyboard.
 
 ### If you have Treyo's AoQ Mod Manager
-You keep it, and both work together. BepInEx is there already, so you take the small zip:
+You keep it, whichever you pick. BepInEx is there already.
+
+#### Option 1: Doggo Loader and DoggoLeveling
+Doggo Loader gets DoggoLeveling and its maps, and new versions load by themselves.
 
 1. **[Download DoggoLoader.zip](../../raw/main/DoggoLoader.zip)**.
 2. Close the game if it is running. Open the game's folder, the one with `AttackOnQuest.exe` in it.
@@ -27,7 +30,17 @@ You keep it, and both work together. BepInEx is there already, so you take the s
 
 **Open the menu:** hold **X**, or press **Mods** in the game's menu and then the **Doggo Loader** tab in Treyo's menu. With his old version 1 there is a button **Doggo mods** in the game's menu instead.
 
-The same goes for everybody who has BepInEx 5 already.
+#### Option 2: only DoggoLeveling
+No Doggo Loader. Treyo's menu stays your only mod manager.
+
+1. Download the newest `DoggoLeveling` zip from [the DoggoLeveling page](https://github.com/dancom1989999-boop/DoggoLeveling), and *Extract All*.
+2. Close the game if it is running. Open the game's folder, and in it `BepInEx`, then `plugins`.
+3. Drag the folder with `DoggoLeveling.dll` in it into `plugins`. Delete an older DoggoLeveling there.
+4. Start the game. It asks if you want the better maps (*Doggo Maps*): say yes, and it gets them.
+
+**Open the menu:** press **Mods** in the game's menu and then the **DoggoLeveling** tab in Treyo's menu. When there is a new version, DoggoLeveling asks you in the game.
+
+You have BepInEx 5 without Treyo's manager? Then take option 1.
 
 ## The menu
 * **Dock / Float** (at the top, in VR): *Dock* puts the menu on your left hand, and you point with the right one. *Float* puts it in front of you, and you move it by the strip under it: point at it and hold the trigger. It remembers which one you use. Sizes: *Settings*.
