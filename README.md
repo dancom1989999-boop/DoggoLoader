@@ -66,4 +66,4 @@ A mod can do anything on a PC, so only put mods on the list that you know.
 ## For making it
 Change the version in both `.csproj` files and the line in `news.txt`, then run `build.bat`. `READY/github` is what goes on GitHub: the zip, the list with the new version in it, and this file.
 
-`DoggoLoader-Setup.zip` is the same mod together with [BepInEx](https://github.com/BepInEx/BepInEx) 5.4.23.2 (MIT licence, by Bepis and others), unchanged. BepInEx starts through [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop) (LGPL-2.1). Both licences are in the zip.
+`DoggoLoader-Setup.zip` is the same mod together with [BepInEx](https://github.com/BepInEx/BepInEx) 5.4.23.6 (MIT licence, by Bepis and others), unchanged. BepInEx starts through [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop) (LGPL-2.1). Both licences are in the zip.
