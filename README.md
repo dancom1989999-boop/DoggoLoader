@@ -4,7 +4,17 @@ A mod manager inside Attack on Quest PCVR 0.5.0: get mods, update them, switch t
 
 **Credit:** the idea comes from [AoQ Mod Manager](https://github.com/TreyoDev/AoQPCVRModManager) and [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is written from scratch. The one file by Treyo in it is `ModMenuBridge.cs`, which he offers to all mods. How the game's own menu is put together was learned from his code too.
 
-## Install
+## The already modded game
+A copy of the game with Doggo Loader, DoggoLeveling and the maps already in it. You make it on your own PC with one double-click:
+
+1. Download the game, **AoQ_PCVR_v0_5_0.zip**, from [its page on itch.io](https://aoq.itch.io/attack-on-quest). It is free. Leave it in *Downloads*.
+2. **[Download Doggo-AoQ-Maker.zip](../../raw/main/Doggo-AoQ-Maker.zip)** and unzip it.
+3. Double-click **Make AoQ with Doggo mods**. If Windows warns you: *More info*, *Run anyway*.
+4. Wait until it says DONE. The modded game is on your desktop: **AoQ_PCVR_v0_5_0_Doggo**. Start `AttackOnQuest.exe` in it.
+
+It only copies the game, so the one you have stays as it is. Is the game somewhere else? Drag its zip or its folder onto the file. The game itself is not on this page, because it belongs to its makers (AoQ).
+
+## Install into the game you have
 You only install this. It gets DoggoLeveling and its maps, and keeps itself and them up to date.
 
 1. **[Download DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip)**. BepInEx is in it.
