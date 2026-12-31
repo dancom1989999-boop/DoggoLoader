@@ -2,6 +2,7 @@
 # id: the GUID in the mod's BepInPlugin line.   version, url (https, a zip), sha256 and size (bytes) of that zip: all needed.
 # needs: other ids with commas between them, with >=1.2.3 if it has to be new enough.   dll: the name of its file.
 # updatesitself = yes: the mod has its own update window, so Doggo Loader only installs it the first time.
+# kept = yes: comes along with Doggo Loader and is kept up to date by it. Only for ids that start with doggo.
 # The addresses point at one fixed version on GitHub, so they go on working when a new zip is put there.
 
 [doggo.aoq.leveling]
@@ -13,7 +14,7 @@ url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/96b17c7
 sha256 = 14affba79dfafc935b630480bc3a649e2b0fdb3840294384d6dfab8d67784f70
 size = 72943069
 dll = DoggoLeveling.dll
-updatesitself = yes
+kept = yes
 news = Two new looks for Crystal Caverns, better hitboxes and a fixed wall in Shiganshina.
 
 [doggo.aoq.maps]
@@ -26,15 +27,15 @@ sha256 = 2b142f0c960374f5f74840548309d41efe9f1075da0e8f951b4bb673b618c6e0
 size = 69635156
 dll = DoggoMaps.dll
 needs = doggo.aoq.leveling>=1.84.0
-updatesitself = yes
+kept = yes
 
 [doggo.aoq.loader]
 name = Doggo Loader
 author = doggo
 about = Get mods, keep them up to date and change their settings in the game.
-version = 1.2.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.2.0.zip
-sha256 = c01b01613ed57b1d1413d349943ad9b640ad7380504920e76e2d564b7b6bf70e
-size = 3123247
+version = 1.3.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.3.2.zip
+sha256 = 7190ccd4f89310e54d9b6b9a3fcec33bbd930f194ca726d28b05e4be40fd22e7
+size = 3124821
 dll = DoggoLoader.dll
-news = Doggo Loader updates itself now.
+news = It installs DoggoLeveling and its maps, and keeps them up to date.
