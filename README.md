@@ -1,5 +1,7 @@
 # Doggo Loader (PCVR)
 
+**Playing on a Quest without a PC?** Go to [Doggo Loader for Quest](quest).
+
 A mod manager inside Attack on Quest PCVR 0.5.0: get mods, update them, switch them on and off and change their settings, without taking the headset off.
 
 **Credit:** the idea comes from [AoQ Mod Manager](https://github.com/TreyoDev/AoQPCVRModManager) and [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is written from scratch. The one file by Treyo in it is `ModMenuBridge.cs`, which he offers to all mods. How the game's own menu is put together was learned from his code too.
