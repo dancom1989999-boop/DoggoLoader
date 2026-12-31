@@ -161,7 +161,7 @@ void game_still(int yes)
     if (stopped && of != h_pc) stopped = 0;                  // another level: a new one, who walks
     if (!pc || !f_linear) return;
     if (yes) { if (il2_bool(pc, f_linear)) { il2_set_bool(pc, f_linear, 0); stopped = 1; of = h_pc; } }
-    else if (stopped) { if (!game_menu()) il2_set_bool(pc, f_linear, 1); stopped = 0; }
+    else if (stopped) { il2_set_bool(pc, f_linear, 1); stopped = 0; }      // also when the menu of the game is what closed ours: that one stops you with another switch (HaltUpdateMovement)
 }
 void *game_menu_go(void) { void *pc = walker(); return pc && f_menu ? il2_ref(pc, f_menu) : 0; }
 int game_menu(void) { void *go = game_menu_go(), *r = il2_alive(go) && m_on ? il2_call(m_on, go, 0) : 0; return r && UNBOX(r, unsigned char); }

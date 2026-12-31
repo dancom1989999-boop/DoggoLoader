@@ -2,7 +2,7 @@
 
 A mod manager inside Attack on Quest 0.5.0 on the Meta Quest: get mods, update them, switch them on and off and change their settings, without taking the headset off.
 
-**This is the first version, 1.0.0. It was tested with a pretend game, not on a headset yet.** Back up your save before you use it.
+**This is an early version. It was tested with a pretend game, not on a headset yet.** Back up your save before you use it.
 
 **Playing on PC?** Get [Doggo Loader for PCVR](../README.md) instead.
 

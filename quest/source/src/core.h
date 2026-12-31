@@ -2,7 +2,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#define VERSION "1.0.0"
+#define VERSION "1.0.1"
 #define SELF "libdoggo_loader.so"                            // sorts before the other Doggo mods, so it starts before them and can take back one that does not start
 #define LEVELING "libdoggoleveling.so"
 #ifndef BASE
