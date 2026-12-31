@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 1.98.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/0d1d3d4622240db781cd84d260508dc585db1202/DoggoLeveling-1.98.0.zip
-sha256 = acfff9ec3625898488d7486c0a6070bceeaed1bac35d9bf2d899db0cc86c6d82
-size = 45424861
+version = 1.99.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/a65ed03072a850afe606178863366e24bb68f7cd/DoggoLeveling-1.99.0.zip
+sha256 = 22cd69c83e130859a64238697e221a09159ef793687e401b7cfb04ddedbf6611
+size = 45424693
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = The mod is five parts now, and the shop capes are repainted.
+news = Thunder spears made new: at your hips, grip twice to fire, 3 on each side.
 
 [doggo.aoq.maps]
 name = Doggo Maps
