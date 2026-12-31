@@ -28,7 +28,7 @@ Doggo Loader gets DoggoLeveling and its maps, and new versions load by themselve
 4. Start the game and wait until it says that the mods are ready. If you have DoggoLeveling and its maps already and they are up to date, there is nothing to wait for.
 5. Close the game and start it again. Done!
 
-**Open the menu:** press **Mods** in the game's menu and then the **Doggo Loader** tab in Treyo's menu. Do you want to hold **X** instead? In Treyo's menu: the **DoggoLeveling** tab, *Settings*, switch on **Use the Quest menu**. Then X opens DoggoLeveling, with Doggo Loader next to it. With his old version 1 there is a button **Doggo mods** in the game's menu instead.
+**Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** in the game's menu and then the **Doggo Loader** tab in Treyo's menu. With his old version 1 there is a button **Doggo mods** in the game's menu instead.
 
 #### Option 2: only DoggoLeveling
 No Doggo Loader. Treyo's menu stays your only mod manager.
@@ -38,7 +38,7 @@ No Doggo Loader. Treyo's menu stays your only mod manager.
 3. Drag the folder with `DoggoLeveling.dll` in it into `plugins`. Delete an older DoggoLeveling there.
 4. Start the game. It asks if you want the better maps (*Doggo Maps*): say yes, and it gets them.
 
-**Open the menu:** press **Mods** in the game's menu and then the **DoggoLeveling** tab in Treyo's menu. For holding **X**, switch on **Use the Quest menu** in its *Settings*. When there is a new version, DoggoLeveling asks you in the game.
+**Open the menu:** hold **X**, or press **Mods** in the game's menu and then the **DoggoLeveling** tab in Treyo's menu. When there is a new version, DoggoLeveling asks you in the game.
 
 You have BepInEx 5 without Treyo's manager? Then take option 1.
 
