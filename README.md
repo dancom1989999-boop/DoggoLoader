@@ -4,16 +4,17 @@ A mod manager inside Attack on Quest PCVR 0.5.0: get mods, update them, switch t
 
 **Credit:** the idea comes from [AoQ Mod Manager](https://github.com/TreyoDev/AoQPCVRModManager) and [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is written from scratch. The one file by Treyo in it is `ModMenuBridge.cs`, which he offers to all mods. How the game's own menu is put together was learned from his code too.
 
-**Get the game:** [Attack on Quest PCVR on itch.io](https://aoq.itch.io/attack-on-quest) (free, made by AoQ). You need `AoQ_PCVR_v0_5_0.zip`.
-
 ## Install
-You only install this. It gets DoggoLeveling and its maps, and keeps itself and them up to date.
+You only install the game and this. Doggo Loader gets DoggoLeveling and its maps by itself, and keeps everything up to date.
 
-1. **[Download DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip)**. BepInEx is in it.
-2. Close the game. Open the folder of the game: the one with `AttackOnQuest.exe`.
-3. Unzip everything into that folder, and say yes if it asks to replace or merge.
-4. Start the game and wait until it says that DoggoLeveling is ready (about 140 MB). Then close the game and start it again.
-5. Open the game's menu and press **Mods** (the button with the paw, under Scores). Or **hold X**: DoggoLeveling opens, and Doggo Loader next to it. On the keyboard: **F6**.
+1. **Get the game.** Download `AoQ_PCVR_v0_5_0.zip` from [Attack on Quest on itch.io](https://aoq.itch.io/attack-on-quest) (free, made by AoQ). Right-click it, *Extract All*. Have you got the game already? Go to step 2.
+2. **[Download DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip)**.
+3. Open the game's folder, the one with `AttackOnQuest.exe` in it. Don't start the game yet. (If it is running, close it.)
+4. Open `DoggoLoader-Setup.zip` and drag everything in it into that folder, next to `AttackOnQuest.exe`. If Windows asks to replace files, say yes.
+5. Start `AttackOnQuest.exe`. Wait in the game until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
+6. Close the game and start it again. Done!
+
+**Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** (the button with the paw, under Scores) in the game's menu, or **F6** on the keyboard.
 
 You have BepInEx 5 already? Then you can take the small `DoggoLoader-<version>.zip` instead.
 
