@@ -21,3 +21,13 @@ sha256 = af7419cdb93136fb12258d709cff2eaffb2a27306d42562e714b32d6a91ff717
 size = 61723760
 kept = yes
 needs = libdoggoleveling.so
+
+[libdoggo_loader.so]
+name = Doggo Loader
+author = doggo
+about = This menu. Gets mods and keeps them up to date.
+version = 1.0.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/44be0135da36f953ba2d45488efe9b67a37f2314/quest/libdoggo_loader.so
+sha256 = df354c26afcebfb353bdd2b974266178793b1757ce2eacc9b9770ca163df088a
+size = 5431796
+kept = yes
