@@ -9,7 +9,7 @@ A copy of the game with Doggo Loader, DoggoLeveling and the maps already in it. 
 
 1. Download the game, **AoQ_PCVR_v0_5_0.zip**, from [its page on itch.io](https://aoq.itch.io/attack-on-quest). It is free. Leave it in *Downloads*.
 2. **[Download Doggo-AoQ-Maker.zip](../../raw/main/Doggo-AoQ-Maker.zip)** and unzip it.
-3. Double-click **Make AoQ with Doggo mods**. If Windows warns you: *More info*, *Run anyway*.
+3. Double-click **Make AoQ with Doggo mods**. Windows warns you because the file came from the internet and is not signed: press *Run* (or *More info*, *Run anyway*). To not see it: before you unzip, right-click the zip, *Properties*, tick *Unblock*, *OK*. You can read what the file does by opening it in Notepad.
 4. Wait until it says DONE. The modded game is on your desktop: **AoQ_PCVR_v0_5_0_Doggo**. Start `AttackOnQuest.exe` in it.
 
 It only copies the game, so the one you have stays as it is. Is the game somewhere else? Drag its zip or its folder onto the file. The game itself is not on this page, because it belongs to its makers (AoQ).
