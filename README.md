@@ -47,7 +47,7 @@ You have BepInEx 5 without Treyo's manager? Then take option 1.
 ## The menu
 * **Dock / Float** (at the top, in VR): *Dock* puts the menu on your left hand, and you point with the right one. *Float* puts it in front of you, and you move it by the strip under it: point at it and hold the trigger. It remembers which one you use. Sizes: *Settings*.
 * **Pointing:** only with the right hand, here and in the menu of DoggoLeveling. **Scrolling:** the right stick up and down, the arrows, or press and pull the bar between them. With both menus open the stick scrolls the one you point at. You don't walk while a menu is open.
-* **Tabs on the side:** every mod with settings has its own tab. All Doggo mods share one, **Doggo mods**, with their pages in it (Combat, Movement, Players..), also without AoQ Mod Manager and Doggo Menu. **DoggoLeveling** also has a tab of its own right above it, always the first. A mod's tab can be switched off on its page.
+* **Tabs on the side:** **DoggoLeveling** is always the first. Every other mod you install that has settings gets its own tab below it. A mod's tab can be switched off on its page.
 
 ## Updates
 Doggo Loader keeps itself up to date: when the game starts it looks at this page, loads new versions of itself, DoggoLeveling and Doggo Maps in the background, and has them the next time you start the game. If that version does not start, the one before comes back. *Settings*, **Doggo loader updates itself** and **Keep doggo leveling** switch it off. If you remove DoggoLeveling it stays away.
