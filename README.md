@@ -11,7 +11,7 @@ You only install this. It gets DoggoLeveling and its maps, and keeps itself and 
 2. Close the game. Open the folder of the game: the one with `AttackOnQuest.exe`.
 3. Unzip everything into that folder, and say yes if it asks to replace or merge.
 4. Start the game and wait until it says that DoggoLeveling is ready (about 140 MB). Then close the game and start it again.
-5. Open the game's menu and press **Mods** (the button with the paw, under Scores). Or press **F6** on the keyboard. *Settings* has a button for your controllers, if you want one.
+5. Open the game's menu and press **Mods** (the button with the paw, under Scores). Or **hold X**: DoggoLeveling opens, and Doggo Loader next to it. On the keyboard: **F6**.
 
 You have BepInEx 5 already? Then you can take the small `DoggoLoader-<version>.zip` instead.
 
