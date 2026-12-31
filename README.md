@@ -8,11 +8,11 @@ A mod manager inside Attack on Quest PCVR 0.5.0: get mods, update them, switch t
 You only install the game and this. Doggo Loader gets DoggoLeveling and its maps by itself, and keeps everything up to date.
 
 1. **Get the game.** Download `AoQ_PCVR_v0_5_0.zip` from [Attack on Quest on itch.io](https://aoq.itch.io/attack-on-quest) (free, made by AoQ). Right-click it, *Extract All*. Have you got the game already? Go to step 2.
-2. **[Download DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip)**.
-3. Open the game's folder, the one with `AttackOnQuest.exe` in it. Don't start the game yet. (If it is running, close it.)
-4. Open `DoggoLoader-Setup.zip` and drag everything in it into that folder, next to `AttackOnQuest.exe`. If Windows asks to replace files, say yes.
-5. Start `AttackOnQuest.exe`. Wait in the game until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
-6. Close the game and start it again. Done!
+2. **Start the game once without mods.** Open the game's folder and start `AttackOnQuest.exe`. When you are in the main menu and it works, close the game.
+3. **[Download DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip)**.
+4. Open it and drag everything in it into the game's folder, next to `AttackOnQuest.exe`. If Windows asks to replace files, say yes.
+5. Start the game again. Wait in it until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
+6. Close the game and start it one more time. Done!
 
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** (the button with the paw, under Scores) in the game's menu, or **F6** on the keyboard.
 
