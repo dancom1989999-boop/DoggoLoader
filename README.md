@@ -16,7 +16,18 @@ You only install the game and this. Doggo Loader gets DoggoLeveling and its maps
 
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** (the button with the paw, under Scores) in the game's menu, or **F6** on the keyboard.
 
-You have BepInEx 5 already? Then you can take the small `DoggoLoader-<version>.zip` instead.
+### If you have Treyo's AoQ Mod Manager
+You keep it, and both work together. BepInEx is there already, so you take the small zip:
+
+1. **[Download DoggoLoader.zip](../../raw/main/DoggoLoader.zip)**.
+2. Close the game if it is running. Open the game's folder, the one with `AttackOnQuest.exe` in it.
+3. Open `DoggoLoader.zip` and drag the `BepInEx` folder in it into the game's folder. If Windows asks to replace files, say yes. Your other mods stay.
+4. Start the game and wait until it says that the mods are ready. If you have DoggoLeveling and its maps already and they are up to date, there is nothing to wait for.
+5. Close the game and start it again. Done!
+
+**Open the menu:** hold **X**, or press **Mods** in the game's menu and then the **Doggo Loader** tab in Treyo's menu. With his old version 1 there is a button **Doggo mods** in the game's menu instead.
+
+The same goes for everybody who has BepInEx 5 already.
 
 ## The menu
 * **Dock / Float** (at the top, in VR): *Dock* puts the menu on your left hand, and you point with the right one. *Float* puts it in front of you, and you move it by the strip under it: point at it and hold the trigger. It remembers which one you use. Sizes: *Settings*.
