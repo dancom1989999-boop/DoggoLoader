@@ -1,0 +1,40 @@
+# The mod list of Doggo Loader. One [id] for each mod, then key = value.
+# id: the GUID in the mod's BepInPlugin line.   version, url (https, a zip), sha256 and size (bytes) of that zip: all needed.
+# needs: other ids with commas between them, with >=1.2.3 if it has to be new enough.   dll: the name of its file.
+# updatesitself = yes: the mod has its own update window, so Doggo Loader only installs it the first time.
+# The addresses point at one fixed version on GitHub, so they go on working when a new zip is put there.
+
+[doggo.aoq.leveling]
+name = DoggoLeveling
+author = doggo
+about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
+version = 1.96.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/96b17c73d4d8413fee8dd548cf98e27a65ea68fb/DoggoLeveling-1.96.0.zip
+sha256 = 14affba79dfafc935b630480bc3a649e2b0fdb3840294384d6dfab8d67784f70
+size = 72943069
+dll = DoggoLeveling.dll
+updatesitself = yes
+news = Two new looks for Crystal Caverns, better hitboxes and a fixed wall in Shiganshina.
+
+[doggo.aoq.maps]
+name = Doggo Maps
+author = doggo
+about = The better maps of DoggoLeveling.
+version = 1.86.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/96b17c73d4d8413fee8dd548cf98e27a65ea68fb/DoggoMaps-1.86.0.zip
+sha256 = 2b142f0c960374f5f74840548309d41efe9f1075da0e8f951b4bb673b618c6e0
+size = 69635156
+dll = DoggoMaps.dll
+needs = doggo.aoq.leveling>=1.84.0
+updatesitself = yes
+
+[doggo.aoq.loader]
+name = Doggo Loader
+author = doggo
+about = Get mods, keep them up to date and change their settings in the game.
+version = 1.2.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.2.0.zip
+sha256 = c01b01613ed57b1d1413d349943ad9b640ad7380504920e76e2d564b7b6bf70e
+size = 3123247
+dll = DoggoLoader.dll
+news = Doggo Loader updates itself now.
