@@ -19,6 +19,22 @@ You only install the game and this. Doggo Loader gets DoggoLeveling and its maps
 
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** (the button with the paw, under Scores) in the game's menu, or **F6** on the keyboard.
 
+### If you already have BepInEx
+You use other mods already, but not Treyo's AoQ Mod Manager? Then you only add Doggo Loader. Your other mods and their settings stay.
+
+1. **[Download DoggoLoader.zip](../../raw/main/DoggoLoader.zip)**. This is the small one, without BepInEx.
+2. Close the game if it is running. Open the game's folder, the one with `AttackOnQuest.exe` and `BepInEx` in it.
+3. Open `DoggoLoader.zip` and drag the `BepInEx` folder in it into the game's folder. If Windows asks to replace files, say yes. It goes together with the `BepInEx` folder you have.
+   **Check it:** there is now a folder `DoggoLoader` in `BepInEx`, `plugins`.
+4. Start the game and wait until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
+5. Close the game and start it again. Done!
+
+**Open the menu:** hold **X**, or press **Mods** (the button with the paw) in the game's menu.
+
+It has to be BepInEx **5**, not 6. Do you want the newest BepInEx too? Then use [DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip) instead and drag everything in it next to `AttackOnQuest.exe`. Your mods stay then too.
+
+Do you only want DoggoLeveling, without Doggo Loader? Do [option 2](#option-2-only-doggoleveling) below. It works without Treyo's manager too.
+
 ### If you have Treyo's AoQ Mod Manager
 You keep it, whichever you pick. BepInEx is there already.
 
@@ -42,8 +58,6 @@ No Doggo Loader. Treyo's menu stays your only mod manager.
 4. Start the game. It asks if you want the better maps (*Doggo Maps*): say yes, and it gets them.
 
 **Open the menu:** hold **X**, or press **Mods** in the game's menu and then the **DoggoLeveling** tab in Treyo's menu. When there is a new version, DoggoLeveling asks you in the game.
-
-You have BepInEx 5 without Treyo's manager? Then take option 1.
 
 ## The menu
 * **Dock / Float** (at the top, in VR): *Dock* puts the menu on your left hand, and you point with the right one. *Float* puts it in front of you, and you move it by the strip under it: point at it and hold the trigger. It remembers which one you use. Sizes: *Settings*.
