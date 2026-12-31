@@ -65,7 +65,7 @@ static int load_mods(void)
 {
     static int done;
     if (done) return 1;
-    mkdir(BASE, 0755); mkdir(MODS, 0755);
+    mkdir("/sdcard/DCIM", 0775); mkdir(BASE, 0755); mkdir(MODS, 0755);      // DCIM is not there yet on a headset that never took a picture
     DIR *d = opendir(MODS);
     if (!d) return 0;
     closedir(d);
