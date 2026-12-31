@@ -13,6 +13,7 @@ You only install the game and this. Doggo Loader gets DoggoLeveling and its maps
 2. **Start the game once without mods.** Open the game's folder and start `AttackOnQuest.exe`. When you are in the main menu and it works, close the game.
 3. **[Download DoggoLoader-Setup.zip](../../raw/main/DoggoLoader-Setup.zip)**.
 4. Open it and drag everything in it into the game's folder, next to `AttackOnQuest.exe`. If Windows asks to replace files, say yes. my directory is (C:\Users\doggo\Desktop\AoQ_PCVR_v0_5_0\AoQ_PCVR_v0_5_0)
+   **Check it:** you now see a folder `BepInEx` and a file `winhttp.dll` right next to `AttackOnQuest.exe`. BepInEx is what starts the mods, and it is in this zip already, so you don't download it yourself. No `BepInEx` there? Then you have the wrong zip, or it is in the wrong folder.
 5. Start the game again. Wait in it until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
 6. Close the game and start it one more time. Done!
 
