@@ -22,13 +22,24 @@ size = 61767152
 comes = yes
 needs = libdoggoleveling.so
 
+[doggobosses.pak]
+name = Doggo Bosses
+author = doggo
+about = The seven bosses of DoggoLeveling that come with a flare.
+version = 1.98.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/86d47764f0e70314b65835027f714fd153d22eb5/doggobosses.pak
+sha256 = 011ab6254a4f606fe872e24a6efcc79ba410bdbb054697ee4b02311d3c88be41
+size = 38419344
+comes = yes
+needs = libdoggoleveling.so
+
 [libdoggo_loader.so]
 name = Doggo Loader
 author = doggo
 about = This menu. Gets mods and keeps them up to date.
-version = 1.0.3
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/1dbec61c01b71fffdf5d97d8cfc7f91fce62a17b/quest/libdoggo_loader.so
-sha256 = c0999cda08a9c2876cce1ee73cd319cc08a8e31c385772547de34318108d1183
-size = 5434020
+version = 1.0.4
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/5f22dc577799d7fde2f0cb36cf73a4447b92299e/quest/libdoggo_loader.so
+sha256 = cd7f00140b22d5ab00a93b4c8c0bb4bd2a05c4268df655a9f7a1bd2c5e11248d
+size = 5434052
 kept = yes
-news = Settings that do something, like spawning a titan, are buttons now.
+news = Doggo Bosses comes by itself now, like DoggoLeveling and the maps.
