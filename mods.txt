@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 1.99.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/f2740056e7fa51eec8ce43304f1a0cc0e43ea73e/DoggoLeveling-1.99.1.zip
-sha256 = c6fe1bef6009b1d029ec88b3acaac3710b78b4876b40ae14c977651a24fc33d2
-size = 45425202
+version = 1.99.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/5f620f146ca433da5002b67ec499a575a46fe601/DoggoLeveling-1.99.2.zip
+sha256 = f84054c922f528fa7df19b3f07ebdb4c9e389a496d72c6a376abc0b08756383b
+size = 45465655
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Thunder spears one at a time, the Colossal throws houses, Rod Reiss at the wall.
+news = Thunder spears in a holder on your side, a real mount on the handle, the Attack Titan has his jaw again.
 
 [doggo.aoq.maps]
 name = Doggo Maps
