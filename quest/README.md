@@ -47,6 +47,21 @@ Attack on Quest is made by AoQ, not by me. The original is on [itch.io](https://
 5. Start the game with Wi-Fi on. Play until it says that the mods are ready. That is about 150 MB, so it can take a few minutes.
 6. Close the game fully and start it again. Done!
 
+### Option 3: replace Treyo's with mine
+   Backup
+   
+1. Close the game, plug the headset into your PC, and press Allow in the headset.
+2. Copy the folder DCIM\AoQMods from the headset to your desktop. Your levels and mods are in there.
+3. Open SideQuest and check that the dot at the top left is green.
+4. Click Currently Installed Apps, then the cog next to Attack on Quest, then Backup Game Data.
+
+Install
+
+1. Drag AoQ-0.5.0-Doggo.apk onto the SideQuest window and wait until it says it's done. Don't uninstall the old game.
+2. Unplug, start the game with Wi-Fi on, and allow storage if it asks.
+3. Play until it says the mods are ready, then close the game fully and start it again.
+4. Look for the Mods button with a paw, or hold X.
+
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or in Treyo's menu: *Mods*, *Configure Mods*, *Doggo Loader*, switch on **OpenMenu**.
 
 ### Other mods
