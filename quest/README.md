@@ -16,7 +16,14 @@ Pick one. Both get DoggoLeveling, its maps and its bosses by themselves the firs
 
 > The APK of option 1 is not up yet, so its download link does not work. Use option 2 until then.
 
-### Option 1: the patched game
+### Option 1, version 1: the patched game
+You need cx file exploere
+
+1. **[Download AoQ-0.5.0-Doggo.apk](../../../releases/latest/download/AoQ-0.5.0-Doggo.apk)** (about 340 MB).
+
+
+
+### Option 1, version 2: the patched game
 You need [SideQuest](https://sidequestvr.com) on your PC, and a cable to your headset.
 
 1. **[Download AoQ-0.5.0-Doggo.apk](../../../releases/latest/download/AoQ-0.5.0-Doggo.apk)** (about 340 MB).
