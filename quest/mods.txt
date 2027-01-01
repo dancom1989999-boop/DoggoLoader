@@ -5,20 +5,20 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, bosses, a dungeon, games and more. Hold X to open it.
-version = 1.99.3
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/575754b64e113aa2a5575c9356a9c7d67620df8b/libdoggoleveling.so
-sha256 = 8528817751c405193fb1b71cf5758336375c2ca3b3aeee8ac99c27e281ab82af
-size = 52311104
+version = 2.0.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/e37e79ee5a4c56cb23ffc011fb2ce8e976f7d8cb/libdoggoleveling.so
+sha256 = d07cb0373bbbb45470f0542d3f56af41131f46334f5182f8fbca4ba0e3c7d591
+size = 52444592
 comes = yes
 
 [doggomaps.pak]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 1.86.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/b25733d7c7e3d8ef820dd0ff5d5d4ee39a16d937/doggomaps.pak
-sha256 = 7c50bf73a555dc80c43bab750f56b49017b1225368891b21191ca880548288d1
-size = 61767152
+version = 1.87.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/e37e79ee5a4c56cb23ffc011fb2ce8e976f7d8cb/doggomaps.pak
+sha256 = ad804b7d4ce527f3700cb2eeb5c7fb8265ad00908f0dca296d2d67363498788f
+size = 69911376
 comes = yes
 needs = libdoggoleveling.so
 

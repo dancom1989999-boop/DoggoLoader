@@ -9,25 +9,25 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 1.99.3
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/8fa1fae25f5b4459c6974a717f8b243e773ba543/DoggoLeveling-1.99.3.zip
-sha256 = 75364bb35eb88b323bd725c922993678b36e4815c361451c35994d6d72ccae28
-size = 45465665
+version = 2.0.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/3b5dd1475b8a4105f4280628d455333d06a45f66/DoggoLeveling-2.0.0.zip
+sha256 = 70e8806fd386a936d6c0b1a044b4f37c482c7956ff76510a50decab0548a7853
+size = 45471900
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Thunder spears: a bigger explosion. New in 1.99.2: spears in a holder on your side.
+news = New game Fight for Shiganshina, a new Rod Reiss fight, Deep Caverns 4 times bigger, titans walk around things.
 
 [doggo.aoq.maps]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 1.86.2
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/f2740056e7fa51eec8ce43304f1a0cc0e43ea73e/DoggoMaps-1.86.2.zip
-sha256 = 002ae8495c3484230bb0aa2d2c39b150ff564316f59046e81d2e919263d385c7
-size = 69690078
+version = 1.87.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/3b5dd1475b8a4105f4280628d455333d06a45f66/DoggoMaps-1.87.0.zip
+sha256 = 60f25ea37ace66ba16f800756f633a95953000d7a38862b1b572adaf602a9e3d
+size = 77825835
 dll = DoggoMaps.dll
-needs = doggo.aoq.leveling>=1.84.0
+needs = doggo.aoq.leveling>=2.0.0
 comes = yes
 updatesitself = yes
 
