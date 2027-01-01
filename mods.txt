@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.0.2
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/31de9f41a57dd7d0c85bf48711e9d86955b0e09e/DoggoLeveling-2.0.2.zip
-sha256 = 8127f2a2ef7e9ce9c5035a18cd5f3fe56744ee82a0616d11dd43ced47039b34b
-size = 45471725
+version = 2.0.1
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/40504f2eb2a74200a73268931d08b69b87e994b3/DoggoLeveling-2.0.1.zip
+sha256 = 03655d907709610948574a4a81090afc4f7d3e6f1ac4e41bc4a71c26f4d9e40e
+size = 45469085
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = When the Colossal Titan wipes his nape, thunder spears that are stuck there are gone.
+news = Thunder spears do 1,000 damage, a hard Armoured Titan, and fixes for the start house and the menu.
 
 [doggo.aoq.maps]
 name = Doggo Maps
