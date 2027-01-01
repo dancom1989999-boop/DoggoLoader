@@ -38,7 +38,7 @@
 #define LOW (H - 34.f)
 #define BAR 74.f
 
-enum { MODS_, GET, UPDATES, SETTINGS, ABOUT, DOGGO, MOD, KEYS, PAGES };
+enum { MODS_, GET, SETTINGS, GROUP, MOD, KEYS, TABS_, PAGES };
 typedef void (*Do)(long);
 typedef struct { float x, y, w, h; Do go; long arg; int rolls, fixed; } Hot;
 static Hot hot[260];
@@ -140,35 +140,87 @@ static float row_end(const Row *r, float start)
 
 // ---- what a press does ----
 
-static void refresh(void) { mod_n = mods_scan(mods, 64); set_n = *mod_file ? settings_read(mod_file, sets, 40) : 0; }
+static void find_groups(void);
+static void refresh(void) { mod_n = mods_scan(mods, 64); find_groups(); set_n = *mod_file ? settings_read(mod_file, sets, 40) : 0; }
 static const Mod *mod_of(const char *f) { for (int i = 0; i < mod_n; i++) if (!strcmp(mods[i].file, f)) return &mods[i]; return 0; }
 static void go_page(int p) { scrolls[page] = scroll; page = p; scroll = p == MOD || p == KEYS ? 0 : scrolls[p]; *sure = 0; refresh(); }
 static void do_page(long p) { go_page((int)p); }
 static void show(const char *f) { snprintf(mod_file, sizeof mod_file, "%s", f); go_page(MOD); }
-static void do_show(long i) { if (i >= 0 && i < mod_n) show(mods[i].file); }
+static void do_show(long i) { if (i >= 0 && i < mod_n) { if (strcmp(mods[i].file, SELF)) show(mods[i].file); else go_page(SETTINGS); } }
 static void do_leveling(long n) { (void)n; show(LEVELING); }
 static void close_menu(void);
 static void do_close(long n) { (void)n; close_menu(); }
 static int is_doggo(const Mod *m) { return !strncmp(m->file, "libdoggo", 8) && strcmp(m->file, SELF); }
-static void do_back(long n) { (void)n; const Mod *m = mod_of(mod_file); go_page(m && is_doggo(m) && strcmp(mod_file, LEVELING) ? DOGGO : MODS_); }
+// the tabs with more mods in them
+static char groups[24][25], group[25];
+static int group_n;
+static int in_group(const Mod *m, const char *g) { const char *t = tab_of(m); return t && *t && !strcasecmp(t, g); }
+static void find_groups(void)
+{
+    group_n = 0;
+    for (int i = 0; i < mod_n; i++) {
+        const char *t = tab_of(&mods[i]);
+        if (!t || !*t) continue;
+        int k = 0;
+        while (k < group_n && strcasecmp(groups[k], t)) k++;
+        if (k < group_n || group_n >= 24) continue;
+        for (k = group_n++; k && (!strcmp(t, DOGGOS) || (strcmp(groups[k - 1], DOGGOS) && strcasecmp(groups[k - 1], t) > 0)); k--) strcpy(groups[k], groups[k - 1]);      // Doggo mods first, then by name
+        snprintf(groups[k], 25, "%s", t);
+    }
+}
+static void open_group(const char *g) { char n[25]; snprintf(n, sizeof n, "%s", g); if (strcasecmp(n, group)) scrolls[GROUP] = 0; if (page == GROUP) scroll = 0; snprintf(group, sizeof group, "%s", n); go_page(GROUP); }
+static void do_group(long i) { if (i >= 0 && i < group_n) open_group(groups[i]); }
+static void do_this_group(long n) { (void)n; open_group(group); }
+static void do_back(long n) { (void)n; const Mod *m = mod_of(mod_file); const char *t = m ? tab_of(m) : 0; if (t && *t) open_group(t); else go_page(MODS_); }
+static void do_tab_step(long n)                              // which mod, and the next or the one before
+{
+    int i = (int)(n / 2), more = n & 1, at = 0, all = group_n + 2, first = group_n && !strcmp(groups[0], DOGGOS) ? 3 : 2;      // not into the tab of the Doggo mods
+    if (i >= mod_n || !tab_can(&mods[i])) return;
+    const char *t = tab_of(&mods[i]);
+    if (!t) at = 1; else if (*t) while (at - 2 < group_n && (at < 2 || strcasecmp(groups[at - 2], t))) at++;
+    at += more ? 1 : -1;                                     // no %: the headset has no helper for it
+    if (at < 0) at = all - 1; else if (at >= all) at = 0;
+    if (first == 3 && at == 2) at = more ? all > 3 ? 3 : 0 : 1;
+    tab_put(mods[i].file, at == 0 ? "" : at == 1 ? 0 : groups[at - 2]);
+    find_groups();
+}
+static int has_page(const Mod *m) { return m->on && m->set; }
+static void do_apart(long i)
+{
+    if (i >= group_n) return;
+    char id[80], g[25];
+    snprintf(id, sizeof id, "apart%s", groups[i]);
+    if (strcmp(sure, id)) { strcpy(sure, id); return; }
+    *sure = 0;
+    snprintf(g, sizeof g, "%s", groups[i]);
+    for (int k = 0; k < mod_n; k++) if (in_group(&mods[k], g)) tab_put(mods[k].file, mods[k].set ? "" : 0);
+    find_groups();
+}
 static void do_look(long n) { (void)n; get_look(); }
 static void do_get(long i) { if (i >= 0 && i < item_n) get_item(items[i].file); }
 static void do_get_all(long n) { (void)n; for (int i = 0; i < item_n; i++) if (get_state(&items[i]) == I_NEW) get_item(items[i].file); }
-static void do_switch(long n)
+static int changed;                                           // something is switched or taken out, for the next start
+static void do_switch(long i)
+{
+    if (i < 0 || i >= mod_n) return;
+    char f[64];
+    snprintf(f, sizeof f, "%s", mods[i].file);
+    int on = !mods[i].on;
+    if (mod_switch(f, on)) { menu_say("%s at the next start", on ? "It is on" : "It is off"); changed = 1; } else menu_say("That did not work: the file could not be moved");
+    refresh();
+}
+static void do_quit(long n)                                  // as in Treyo's menu: what you changed is there when the game starts again
 {
     (void)n;
-    const Mod *m = mod_of(mod_file);
-    if (!m) return;
-    int on = !m->on;
-    if (mod_switch(mod_file, on)) menu_say("%s at the next start", on ? "It is on" : "It is off"); else menu_say("That did not work: the file could not be moved");
-    refresh();
+    if (strcmp(sure, "quit")) { strcpy(sure, "quit"); return; }
+    game_quit();
 }
 static void do_remove(long n)
 {
     (void)n;
     if (strcmp(sure, "remove")) { strcpy(sure, "remove"); return; }
     *sure = 0;
-    if (mod_remove(mod_file)) { store_know(mod_file); menu_say("It is gone at the next start. A copy is in DoggoLoader/backup"); do_back(0); } else menu_say("That did not work: the file could not be moved");
+    if (mod_remove(mod_file)) { store_know(mod_file); changed = 1; menu_say("It is gone at the next start. A copy is in DoggoLoader/backup"); do_back(0); } else menu_say("That did not work: the file could not be moved");
 }
 static void do_leveling_menu(long n) { (void)n; if (setting_put(LEVELING, "OpenMenu", "true")) close_menu(); else menu_say("Hold X to open it"); }
 static void wrote(int ok) { if (!ok) menu_say("It could not be saved"); refresh(); read_own(); }
@@ -229,7 +281,18 @@ static void do_type(long i)
     page_back = page;
     go_page(KEYS);
 }
-static void do_key(long c) { size_t n = strlen(typing); if (n < sizeof typing - 1) { typing[n] = (char)c; typing[n + 1] = 0; } }
+enum { V_NEWTAB = 90, V_NAME };                              // the keyboard writes the name of a tab
+static void type_tab(int kind, const char *about, const char *now)
+{
+    snprintf(typing, sizeof typing, "%s", now); snprintf(typing_key, sizeof typing_key, "%s", about);
+    typing_kind = kind; *typing_bad = 0; big = !*now; signs = 0;
+    page_back = page;
+    go_page(KEYS);
+}
+static char typing_for[64];
+static void do_new_tab(long i) { if (i < mod_n) { snprintf(typing_for, sizeof typing_for, "%s", mods[i].file); type_tab(V_NEWTAB, "A name for the new tab", ""); } }
+static void do_rename(long i) { if (i < group_n) { snprintf(typing_for, sizeof typing_for, "%s", groups[i]); type_tab(V_NAME, "A name for this tab", typing_for); } }
+static void do_key(long c) { size_t n = strlen(typing); if (n < sizeof typing - 1) { typing[n] = (char)c; typing[n + 1] = 0; } if (!n && typing_kind >= V_NEWTAB) big = 0; }
 static void do_delete(long n) { (void)n; size_t k = strlen(typing); if (k) typing[k - 1] = 0; }
 static void do_clear(long n) { (void)n; *typing = 0; }
 static void do_big(long n) { (void)n; big = !big; }
@@ -238,7 +301,14 @@ static void do_leave(long n) { (void)n; go_page(page_back); }
 static void do_done(long n)
 {
     (void)n;
-    if (typing_kind == V_TEXT) wrote(setting_text(mod_file, typing_key, typing));
+    if (typing_kind >= V_NEWTAB) {
+        tab_clean(typing);
+        if (!*typing) { strcpy(typing_bad, "Choose another name"); return; }
+        for (int i = 0; i < group_n; i++) if (!strcasecmp(groups[i], typing)) snprintf(typing, sizeof typing, "%s", groups[i]);      // written as the one that is there
+        if (typing_kind == V_NEWTAB) tab_put(typing_for, typing);
+        else { for (int i = 0; i < mod_n; i++) if (in_group(&mods[i], typing_for)) tab_put(mods[i].file, typing); if (!strcasecmp(group, typing_for)) snprintf(group, sizeof group, "%.24s", typing); }
+        find_groups();
+    } else if (typing_kind == V_TEXT) wrote(setting_text(mod_file, typing_key, typing));
     else {
         char *end, v[40];
         double d = strtod(typing, &end);
@@ -256,21 +326,91 @@ static float mod_row(float y, int i)
 {
     const Mod *m = &mods[i];
     char s[80];
-    snprintf(s, sizeof s, "%s%s%s", m->version, m->on ? "" : *m->version ? "  Switched off" : "Switched off", !strcmp(m->file, SELF) ? "  This is Doggo Loader itself" : "");
+    snprintf(s, sizeof s, "%s%s", m->version, m->on ? "" : *m->version ? "  Off" : "Off");
     Row r = row(y, !m->on ? P_I_HIDE : is_doggo(m) || !strcmp(m->file, SELF) ? P_I_PAW : P_I_BOX, m->name, s, 1, do_show, i);
-    if (r.shown) board_pic(P_I_RIGHT, r.right - 40, r.mid - 20, 40, 40, QUIET);
-    return row_end(&r, r.right - 60);
+    return row_end(&r, r.shown && strcmp(m->file, SELF) ? toggle(r.right, r.mid, m->on, do_switch, i) : r.right);
 }
 static float mods_page(float y)
 {
-    y = head(y, "Your mods");
+    y = head(y, "Mods");
+    y = words(y, "Press a mod for its settings. The switch turns it on or off for the next start.", QUIET);
+    Row r = row(y, P_I_TAGS, "Tabs on the side", "Choose which mods have a tab, and put mods together in one.", 1, 0, 0);
+    y = row_end(&r, r.shown ? button(r.right, r.mid, "Choose", do_page, TABS_) : r.right);
     for (int i = 0; i < mod_n; i++) y = mod_row(y, i);
     return y;
 }
-static float doggo_page(float y)
+/// The mods of a tab, next to each other.
+static float group_bar(float y)
 {
-    y = head(y, "Doggo mods");
-    for (int i = 0; i < mod_n; i++) if (is_doggo(&mods[i])) y = mod_row(y, i);
+    float x = X;
+    for (int i = -1; i < mod_n; i++) {
+        if (i >= 0 && (!in_group(&mods[i], group) || !has_page(&mods[i]))) continue;
+        const char *t = i < 0 ? "All mods" : cut(mods[i].name, 30, F_BOLD, 420);
+        float w = board_wide(t, 30, F_BOLD) + 44;
+        if (x + w > X + WIDE) { x = X; y += 78; }
+        int here = i < 0 ? page == GROUP : page == MOD && !strcmp(mods[i].file, mod_file);
+        button_(x + w, y + 36, t, i < 0 ? do_this_group : do_show, i < 0 ? 0 : i, here ? GREENB : TILE, 0, 0);
+        x += w + 12;
+    }
+    return y + 92;
+}
+static float group_page(float y)
+{
+    int n = 0;
+    for (int i = 0; i < mod_n; i++) n += in_group(&mods[i], group);
+    if (!n) return words(y, "There is nothing in this tab any more.", QUIET);
+    y = head(y, group);
+    y = group_bar(y);
+    for (int i = 0; i < mod_n; i++) {
+        const Mod *m = &mods[i];
+        if (!in_group(m, group)) continue;
+        char s[80];
+        snprintf(s, sizeof s, "%s%s", m->version, m->on ? "" : *m->version ? "  Off" : "Off");
+        Row r = row(y, !m->on ? P_I_HIDE : is_doggo(m) ? P_I_PAW : P_I_BOX, m->name, s, 1, 0, 0);
+        float at = r.right;
+        if (r.shown) { at = toggle(at, r.mid, m->on, do_switch, i); at = button(at, r.mid, "Settings", do_show, i); }
+        y = row_end(&r, at);
+    }
+    if (!strcmp(group, DOGGOS)) return y;
+    button(X + WIDE, y + 42, "Change this tab", do_page, TABS_);
+    return y + 90;
+}
+static float tab_row(float y, int i, const char *name)
+{
+    Row r = row(y, -1, name, "", 1, 0, 0);
+    float at = r.right;
+    if (r.shown) {
+        const char *t = tab_of(&mods[i]), *is = !t ? "No tab" : !*t ? "Its own tab" : t;
+        const float w = 270;
+        float big_ = 30;
+        while (big_ > 20 && board_wide(is, big_, F_BOLD) > w) big_ -= 1;
+        at = button(at, r.mid, "New tab", do_new_tab, i);
+        at = button_(at, r.mid, ">", do_tab_step, i * 2 + 1, TILE, 70, 0) + 6;
+        board_mid(at - w / 2, r.mid + 11, big_, F_BOLD, BRASS, is);
+        at = button_(at - w - 6, r.mid, "<", do_tab_step, i * 2, TILE, 70, 0);
+    }
+    return row_end(&r, at);
+}
+static float tabs_page(float y)
+{
+    button_(X + 170, y + 34, "Back", do_page, MODS_, TILE, 170, 0);
+    y = head(y + 88, "Tabs on the side");
+    y = words(y, "Each mod can have its own tab, no tab, or share a tab with others. New tab makes one with a name you choose. Then pick that name for other mods too, with the arrows.", QUIET);
+    for (int g = 0; g < group_n; g++) {
+        if (!strcmp(groups[g], DOGGOS)) continue;
+        int n = 0;
+        char s[30], id[40];
+        for (int i = 0; i < mod_n; i++) n += in_group(&mods[i], groups[g]);
+        snprintf(s, sizeof s, n == 1 ? "1 mod" : "%d mods", n);
+        snprintf(id, sizeof id, "apart%s", groups[g]);
+        int q = !strcmp(sure, id);
+        Row r = row(y, P_I_TAGS, groups[g], s, 1, 0, 0);
+        float at = r.right;
+        if (r.shown) { at = button_(at, r.mid, q ? "Yes, take it apart" : "Take apart", do_apart, g, q ? REDB : TILE, 0, 0); at = button(at, r.mid, "Rename", do_rename, g); }
+        y = row_end(&r, at);
+    }
+    y = head(y + 14, "Mods");
+    for (int i = 0; i < mod_n; i++) if (tab_can(&mods[i])) y = tab_row(y, i, mods[i].name);
     return y;
 }
 static float offer(float y, int i, int news)
@@ -289,20 +429,13 @@ static float offer(float y, int i, int news)
     }
     return row_end(&r, at);
 }
+/// New versions first, then what waits for the next start, then every mod on the list.
 static float get_page(float y)
 {
-    y = head(y, "Get mods");
-    y = words(y, get_status(), QUIET);
-    if (!item_n && !get_busy()) { Row r = row(y, P_I_AGAIN, "Look for mods", "", 1, 0, 0); float at = r.shown ? button_(r.right, r.mid, "Look now", do_look, 0, GREENB, 0, 0) : 0; y = row_end(&r, at); }
-    for (int i = 0; i < item_n; i++) y = offer(y, i, 0);
-    return y;
-}
-static float updates_page(float y)
-{
-    int n = get_updates();
+    int n = get_updates(), rest = 0;
     char s[60];
-    snprintf(s, sizeof s, n > 1 ? "%d new versions" : n ? "%d new version" : "Nothing new", n);
-    y = head(y, "Updates");
+    snprintf(s, sizeof s, n > 1 ? "%d new versions" : n ? "%d new version" : "No new versions", n);
+    y = head(y, "Get mods");
     Row r = row(y, P_I_AGAIN, s, get_status(), 1, 0, 0);
     float at = r.right;
     if (r.shown) { at = button(at, r.mid, "Look now", do_look, 0); if (n > 1) at = button_(at, r.mid, "Update all", do_get_all, 0, GREENB, 0, 0); }
@@ -312,6 +445,7 @@ static float updates_page(float y)
         y = head(y + 16, "At the next start");
         for (int i = 0; i < item_n; i++) if (get_state(&items[i]) == I_READY) { char v[60]; snprintf(v, sizeof v, "Version %s comes when you start the game again", items[i].version); r = row(y, P_I_CLOCK, items[i].name, v, 0, 0, 0); y = row_end(&r, r.right); }
     }
+    for (int i = 0; i < item_n; i++) { int st = get_state(&items[i]); if (st != I_NEW && st != I_READY) { if (!rest++) y = head(y + 16, "All mods"); y = offer(y, i, 0); } }
     return y;
 }
 /// RunSpeed is shown as Run speed.
@@ -333,7 +467,7 @@ static float settings_of(float y)
     y = head(y + 14, "Settings");
     for (int i = 0; i < set_n; i++) {
         const Setting *s = &sets[i];
-        if (!strcmp(mod_file, SELF) && !strcmp(s->key, "OpenMenu")) continue;
+        if (!strcmp(mod_file, SELF) && (!strcmp(s->key, "OpenMenu") || !strcmp(s->key, "Docked"))) continue;      // Dock is a button at the top
         char name[100];
         snprintf(name, sizeof name, "%s", nice(s->key));
         size_t len = strlen(name);
@@ -358,9 +492,9 @@ static float settings_of(float y)
 }
 static float mod_page(float y)
 {
-    button_(X + 170, y + 34, "Back", do_back, 0, TILE, 170, 0);
-    y += 88;
     const Mod *m = mod_of(mod_file);
+    const char *t = m ? tab_of(m) : 0;
+    if (t && *t) { snprintf(group, sizeof group, "%s", t); y = group_bar(y); } else { button_(X + 170, y + 34, "Back", do_back, 0, TILE, 170, 0); y += 88; }
     if (!m) return words(y, "It is not here any more.", QUIET);
     char s[80];
     snprintf(s, sizeof s, "%s  %s", m->name, m->version);
@@ -369,22 +503,20 @@ static float mod_page(float y)
     Row r;
     float at;
     if (!strcmp(m->file, LEVELING) && m->on && leveling_here && !leveling) { r = row(y, P_I_PAW, "Its menu", "Games, bosses, shop, pets and more.", 1, 0, 0); at = r.shown ? button_(r.right, r.mid, "Open its menu", do_leveling_menu, 0, GREENB, 0, 0) : 0; y = row_end(&r, at); }
-    if (strcmp(m->file, SELF)) {
-        r = row(y, -1, "Use this mod", "Changes when the game starts again.", 1, 0, 0); at = r.shown ? toggle(r.right, r.mid, m->on, do_switch, 0) : 0; y = row_end(&r, at);
-        int q = !strcmp(sure, "remove");
-        r = row(y, -1, "Remove it", "Its settings stay, and a copy stays in DoggoLoader/backup.", 1, 0, 0); at = r.shown ? button_(r.right, r.mid, q ? "Yes, remove it" : "Remove", do_remove, 0, q ? REDB : TILE, 0, 0) : 0; y = row_end(&r, at);
-    }
-    return settings_of(y);
-}
-static float about_page(float y)
-{
-    y = head(y, "Doggo Loader " VERSION);
-    y = words(y, "Made by doggo. Get mods, keep them up to date and change their settings without taking the headset off.", WHITE);
-    y = head(y + 10, "Credit");
-    y = words(y, "Treyo (TreyoDev) made AoQ-Modloader, the first mod loader for Attack on Quest on Quest. Doggo Loader is its own mod with its own code, but the idea comes from his, and so does how a mod tells its name and settings.", WHITE);
-    y = words(y, "github.com/TreyoDev/AoQ-Modloader", BRASS);
-    y = words(y, "The hook code is Android-Inline-Hook by ele7enxxh. Pictures: Font Awesome Free, CC BY 4.0. Letters: Fira Sans and Grenze, SIL Open Font License.", QUIET);
+    y = m->on || set_n ? settings_of(y) : words(y, "It is off.", QUIET);
+    y = head(y + 14, "This mod");
+    if (tab_can(m)) y = tab_row(y, (int)(m - mods), "Tab on the side");
+    r = row(y, -1, "Use this mod", "Changes when the game starts again.", 1, 0, 0); at = r.shown ? toggle(r.right, r.mid, m->on, do_switch, m - mods) : 0; y = row_end(&r, at);
+    int q = !strcmp(sure, "remove");
+    r = row(y, -1, "Remove it", "Its settings stay, and a copy stays in DoggoLoader/backup.", 1, 0, 0); at = r.shown ? button_(r.right, r.mid, q ? "Yes, remove it" : "Remove", do_remove, 0, q ? REDB : TILE, 0, 0) : 0; y = row_end(&r, at);
     return y;
+}
+static float about(float y)
+{
+    y = head(y + 14, "Doggo Loader " VERSION);
+    y = words(y, "Made by doggo. The idea comes from AoQ-Modloader by Treyo (TreyoDev), and so does how a mod tells its name and settings.", QUIET);
+    y = words(y, "github.com/TreyoDev/AoQ-Modloader", BRASS);
+    return words(y, "Hook code: Android-Inline-Hook by ele7enxxh. Pictures: Font Awesome Free, CC BY 4.0. Letters: Fira Sans and Grenze, SIL Open Font License.", QUIET);
 }
 static void key_(float x, float y, float w, const char *t, Do go, long arg, uint32_t back, int roll)
 {
@@ -451,29 +583,32 @@ static void tab(float *at, int here, int pic, const char *name, int count, Do go
     board_text(x, y + 47, big_, F_BOLD, lit ? INK : WHITE, cut(name, big_, F_BOLD, room));
     if (count > 0) { char s[8]; snprintf(s, sizeof s, count > 9 ? "9+" : "%d", count); board_box(SIDE - 78, y + 16, 40, 40, 20, REDB); board_mid(SIDE - 58, y + 46, 27, F_BOLD, WHITE, s); }
 }
-static int own_tab(const Mod *m) { return m->on && m->set && !is_doggo(m) && strcmp(m->file, SELF) && strcmp(m->file, "libaoqmodmanager.so"); }
+static int own_tab(const Mod *m) { const char *t = tab_of(m); return m->on && t && !*t; }
 static void side_tabs(void)
 {
     float y = TOP + 14;
-    int here = page == KEYS ? page_back : page, doggos = 0, tabs = 0;
+    int here = page == KEYS ? page_back : page, tabs = 0;
     const Mod *m = here == MOD ? mod_of(mod_file) : 0;
-    int lev = m && !strcmp(m->file, LEVELING), self = here == MOD && !strcmp(mod_file, SELF), other = m && !lev && !self && (is_doggo(m) || own_tab(m));
-    for (int i = 0; i < mod_n; i++) { doggos += is_doggo(&mods[i]) && strcmp(mods[i].file, LEVELING); tabs += own_tab(&mods[i]); }
-    tab(&y, here == MODS_ || (here == MOD && !lev && !self && !other), P_I_BOX, "Your mods", 0, do_page, MODS_, 0, H);
-    tab(&y, here == GET, P_I_GET, "Get mods", 0, do_page, GET, 0, H);
-    tab(&y, here == UPDATES, P_I_AGAIN, "Updates", get_updates(), do_page, UPDATES, 0, H);
+    int lev = m && !strcmp(m->file, LEVELING), self = here == MOD && !strcmp(mod_file, SELF), other = m && !lev && !self && (own_tab(m) || (tab_of(m) && *tab_of(m)));
+    for (int i = 0; i < mod_n; i++) tabs += own_tab(&mods[i]);
+    tab(&y, here == MODS_ || here == TABS_ || (here == MOD && !lev && !self && !other), P_I_BOX, "Mods", 0, do_page, MODS_, 0, H);
+    tab(&y, here == GET, P_I_GET, "Get mods", get_updates(), do_page, GET, 0, H);
     tab(&y, here == SETTINGS || self, P_I_SETTINGS, "Settings", 0, do_page, SETTINGS, 0, H);
-    tab(&y, here == ABOUT, P_I_INFO, "About", 0, do_page, ABOUT, 0, H);
+    {
+        int asks = !strcmp(sure, "quit"), lit = hit(24, H - 86, SIDE - 48, 62, do_quit, 0, 0, 1);
+        board_box(24, H - 86, SIDE - 48, 62, 16, lit ? LIT : asks ? REDB : changed || get_ready() ? GREENB : TILE);
+        board_mid(SIDE / 2, H - 44, 30, F_BOLD, lit ? INK : WHITE, asks ? "Yes, close it" : "Close game");
+    }
     board_box(36, y + 8, SIDE - 72, 3, 0, EDGE);
     y += 24;
     if (mod_of(LEVELING)) tab(&y, lev, P_I_STAR, "DoggoLeveling", 0, do_leveling, 0, 0, H);      // always the first
-    float from = y, low = H - 74, need = (float)(tabs + (doggos > 0)) * 78;
+    float from = y, low = H - 98, need = (float)(tabs + group_n) * 78;
     side_most = need > low - from ? need - (low - from - 66) : 0;
     side_scroll = fminf(side_scroll, side_most);
     if (side_most > 0) low -= 66;
     board_clip(from, low);
     y -= side_scroll;
-    if (doggos) tab(&y, here == DOGGO || (m && !lev && is_doggo(m)), P_I_PAW, "Doggo mods", 0, do_page, DOGGO, from, low);
+    for (int g = 0; g < group_n; g++) tab(&y, here == GROUP ? !strcasecmp(group, groups[g]) : m && in_group(m, groups[g]), !strcmp(groups[g], DOGGOS) ? P_I_PAW : P_I_TAGS, groups[g], 0, do_group, g, from, low);
     for (int i = 0; i < mod_n; i++) if (own_tab(&mods[i])) tab(&y, m == &mods[i], -1, mods[i].name, 0, do_show, i, from, low);
     board_clip(-1e9f, 1e9f);
     for (int k = 0; k < 2 && side_most > 0; k++) {
@@ -485,7 +620,7 @@ static void side_tabs(void)
 }
 static void draw(void)
 {
-    static float (*const pages[PAGES])(float) = { mods_page, get_page, updates_page, 0, about_page, doggo_page, mod_page, keys_page };
+    static float (*const pages[PAGES])(float) = { mods_page, get_page, 0, group_page, mod_page, keys_page, tabs_page };
     hot_n = 0;
     board_start();
     board_shade(20, 26, W - 40, H - 36, 110, 0x00000090);
@@ -496,7 +631,7 @@ static void draw(void)
     if (page == SETTINGS) {
         if (strcmp(mod_file, SELF)) { strcpy(mod_file, SELF); refresh(); }
         y = settings_of(from - 14);
-        y = words(y + 6, "The settings of the other mods are on their pages, under Your mods.", QUIET);
+        y = about(y);
     } else y = pages[page](from);
     all_high = y - from + 20;
     float most = fmaxf(0, all_high - see());
@@ -509,7 +644,7 @@ static void draw(void)
     board_box(6, TOP, SIDE - 6, 60, 0, DEEP);
     board_pic(P_I_PAW, 36, 32, 62, 62, BRASS);
     board_text(118, 80, 58, F_HEAD, WHITE, "Doggo Loader");
-    const char *t = now_s() < said_until ? said : get_ready() ? "Start the game again to use what is new" : "";
+    const char *t = now_s() < said_until ? said : changed || get_ready() ? "Close the game and start it again" : "";
     board_right(W - 306, 74, 28, F_TEXT, now_s() < said_until ? BRASS : QUIET, cut(t, 28, F_TEXT, W - 850));
     int lit = hit(W - 116, 22, 82, 82, do_close, 0, 0, 1);
     if (lit) board_box(W - 116, 22, 82, 82, 20, LIT);
@@ -519,7 +654,6 @@ static void draw(void)
     board_box(dx, 28, dw, 70, 16, lit ? LIT : TILE);
     board_mid(dx + dw / 2, 74, 32, F_BOLD, lit ? INK : WHITE, docked ? "Float" : "Dock");
     side_tabs();
-    board_text(38, H - 34, 24, F_TEXT, QUIET, "Version " VERSION);
     if (!docked) {
         board_box(W / 2 - 300, H + 22, 600, 34, 17, taken || on_grip ? LIT : EDGE);
         board_mid(W / 2, H + 47, 24, F_BOLD, taken || on_grip ? INK : QUIET, "Hold here to move it");

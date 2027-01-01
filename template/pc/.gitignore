@@ -1,0 +1,5 @@
+bin/
+obj/
+READY/
+game-folder.txt
+build-log.txt

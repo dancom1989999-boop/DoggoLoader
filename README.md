@@ -62,8 +62,13 @@ No Doggo Loader. Treyo's menu stays your only mod manager.
 ## The menu
 * **Dock / Float** (at the top, in VR): *Dock* puts the menu on your left hand, and you point with the right one. *Float* puts it in front of you, and you move it by the strip under it: point at it and hold the trigger. It remembers which one you use. Sizes: *Settings*.
 * **Pointing:** only with the right hand, here and in the menu of DoggoLeveling. **Scrolling:** the right stick up and down, the arrows, or press and pull the bar between them. With both menus open the stick scrolls the one you point at. You don't walk while a menu is open.
-* **Tabs on the side:** **DoggoLeveling** is always the first. Every other mod you install that has settings gets its own tab below it. A mod's tab can be switched off on its page.
-* **A mod's page:** first the pages that the mod made itself, then **All settings**, then **On and off**. Something that a mod does when you press it, like spawning a titan, has a **Run** button.
+* **Mods:** everything you have. The switch on the right turns a mod on or off, and pressing the mod opens its settings. At the bottom of a mod's page you can remove it.
+* **Get mods:** new versions at the top, then every mod on the list.
+* **Settings:** of Doggo Loader itself.
+* Below the line every mod with settings has its own tab. **DoggoLeveling** is always the first.
+* **Your own tabs:** under *Mods*, press **Choose** next to *Tabs on the side*. Each mod can have its own tab, no tab, or share a tab with other mods. **New tab** makes one with a name you choose, then pick that name for other mods too, with the arrows. Opening it shows all its mods and their pages. DoggoLeveling and the other Doggo mods always keep their places.
+* **Close game:** changes are there when you start the game again. The button is green when something waits for that.
+* Something that a mod does when you press it, like spawning a titan, has a **Run** button.
 
 ## Updates
 Doggo Loader keeps itself up to date: when the game starts it looks at this page, loads its own new version in the background, and has it the next time you start the game. If that version does not start, the one before comes back. *Settings*, **Doggo loader updates itself** switches it off.
@@ -74,6 +79,9 @@ Changes to mods happen the next time the game starts. If a new version does not 
 
 ## Together with AoQ Mod Manager
 Both can be installed. Then the game's menu has his **Mods** button and no second one: press it, and **Doggo Loader** is a tab in his menu that opens this one. Only one menu is open at a time. With AoQ Mod Manager there, Doggo Loader only updates, removes or switches off mods that it installed itself, and DoggoLeveling with its maps. It never touches AoQ Mod Manager.
+
+## Make your own mod
+There is a [template with a guide](template), for PC and for Quest: a small mod that works already, which you change into your own.
 
 ## The mod list
 `mods.txt` is the list, and it says at the top how it works. Every download must be https and must match its SHA-256.

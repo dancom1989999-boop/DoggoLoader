@@ -481,3 +481,59 @@ void store_know(const char *file)
     FILE *f = fopen(OWN "known.txt", "a");
     if (f) { fprintf(f, "%s\n", file); fclose(f); }
 }
+
+// ---- the tabs on the side ----
+
+#define TABS OWN "tabs.txt"
+static struct { char file[64], name[25]; } tabs_[96];
+static int tabs_n = -1;
+static void tabs_read(void)
+{
+    if (tabs_n >= 0) return;
+    tabs_n = 0;
+    char s[200];
+    FILE *f = fopen(TABS, "r");
+    while (f && tabs_n < 96 && fgets(s, sizeof s, f)) {
+        s[strcspn(s, "\r\n")] = 0;
+        char *t = strchr(s, '\t');
+        if (!t || !t[1]) continue;
+        *t++ = 0;
+        snprintf(tabs_[tabs_n].file, sizeof tabs_[0].file, "%.63s", s);
+        snprintf(tabs_[tabs_n++].name, sizeof tabs_[0].name, "%.24s", t);
+    }
+    if (f) fclose(f);
+}
+void tabs_again(void) { tabs_n = -1; }
+int tab_can(const Mod *m) { return strncmp(m->file, "libdoggo", 8) && strcmp(m->file, "libaoqmodmanager.so"); }
+const char *tab_of(const Mod *m)
+{
+    if (!strcmp(m->file, SELF) || !strcmp(m->file, LEVELING)) return 0;
+    if (!tab_can(m)) return !strncmp(m->file, "libdoggo", 8) ? DOGGOS : 0;
+    tabs_read();
+    for (int i = 0; i < tabs_n; i++) if (!strcmp(tabs_[i].file, m->file) && strcasecmp(tabs_[i].name, DOGGOS)) return !strcmp(tabs_[i].name, "-") ? 0 : !strcmp(tabs_[i].name, "+") ? "" : tabs_[i].name;
+    return m->set ? "" : 0;
+}
+void tab_put(const char *file, const char *where)
+{
+    char name[25];
+    snprintf(name, sizeof name, "%.24s", !where ? "-" : !*where ? "+" : where);      // first: where can be a name that stands in the list
+    tabs_read();
+    int i = 0;
+    while (i < tabs_n && strcmp(tabs_[i].file, file)) i++;
+    if (i >= 96) return;
+    if (i == tabs_n) tabs_n++;
+    snprintf(tabs_[i].file, sizeof tabs_[0].file, "%.63s", file);
+    strcpy(tabs_[i].name, name);
+    FILE *f = fopen(TABS ".new", "w");
+    if (!f) return;
+    for (i = 0; i < tabs_n; i++) fprintf(f, "%s\t%s\n", tabs_[i].file, tabs_[i].name);
+    if (!fclose(f)) rename(TABS ".new", TABS);
+}
+void tab_clean(char *s)
+{
+    size_t k = 0;
+    for (const char *c = s; *c; c++) if ((unsigned char)*c >= 32 && *c != '<' && *c != '>' && k < 24 && (k || *c != ' ')) s[k++] = *c;
+    while (k && s[k - 1] == ' ') k--;
+    s[k] = 0;
+    if (!strcmp(s, "-") || !strcmp(s, "+") || !strcasecmp(s, DOGGOS)) *s = 0;
+}

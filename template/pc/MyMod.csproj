@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The name of this file is the name of your dll: call it TitanTools.csproj and you get TitanTools.dll. build.bat makes game-folder.txt, which says where your game is. -->
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);MSB3277;CS0618</NoWarn>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('game-folder.txt')">$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\game-folder.txt').Trim())</GameDir>
+    <Managed>$(GameDir)\AttackOnQuest_Data\Managed\</Managed>
+    <Core>$(GameDir)\BepInEx\core\</Core>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The files of the game and of BepInEx. They are only looked at: never put them in your zip or on GitHub -->
+    <Reference Include="$(Managed)UnityEngine*.dll;$(Managed)Assembly-CSharp*.dll;$(Managed)Oculus.VR.dll;$(Managed)Photon*.dll;$(Managed)Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(Core)BepInEx.dll;$(Core)0Harmony.dll" Private="false" />
+    <!-- Lets it build without the big .NET Framework pack -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

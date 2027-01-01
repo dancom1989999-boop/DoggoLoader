@@ -1,0 +1,14 @@
+# GitHub builds your mod for you: you need no NDK. Open "Actions" at the top of your page, click the newest run, and download "mod" at the bottom.
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: $ANDROID_NDK_LATEST_HOME/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk
+      - run: sha256sum libs/armeabi-v7a/*.so && ls -l libs/armeabi-v7a
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: libs/armeabi-v7a/*.so

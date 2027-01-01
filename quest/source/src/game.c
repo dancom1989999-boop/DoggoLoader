@@ -2,6 +2,7 @@
 #include "inlineHook.h"
 #include "models.h"
 #include "vec.h"
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -224,4 +225,10 @@ int hands_hook(void)
 {
     void *in = il2_class("", "OVRInput");
     return hook(in, "GetResolvedButton", 3, on_held, &old_held) + hook(in, "GetResolvedButtonDown", 3, on_down, &old_down) + hook(in, "GetResolvedAxis1D", 3, on_axis, &old_axis);
+}
+void game_quit(void)
+{
+    void *m = il2_method(il2_class("UnityEngine", "Application"), "Quit", 0, 0);
+    say("closing the game");
+    if (m) il2_call(m, 0, 0); else exit(0);
 }

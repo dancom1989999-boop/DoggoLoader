@@ -11,3 +11,5 @@ make() { local out=$1; shift; local o=(); for c in "$@"; do clang $F -c src/$c.c
 make libdoggo_loader.so loader menu button get core game board il2 inlineHook relocate arm_cache
 make libdoggoboot.so boot il2 inlineHook relocate arm_cache
 ls -l $O/*.so
+# A helper of the compiler that the headset does not have: then the mod would not start there
+if nm -D --undefined-only $O/*.so 2>/dev/null | grep -E "__aeabi_(u?idiv|u?ldiv|idivmod|uidivmod|[dfl]2|[dfl](add|sub|mul|div|cmp)|ui2|i2)|__(u?div|u?mod)[sd]i3"; then echo "THE HEADSET DOES NOT HAVE THIS"; exit 1; fi

@@ -2,7 +2,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#define VERSION "1.0.5"
+#define VERSION "1.1.0"
 #define SELF "libdoggo_loader.so"                            // sorts before the other Doggo mods, so it starts before them and can take back one that does not start
 #define LEVELING "libdoggoleveling.so"
 #ifndef BASE
@@ -42,3 +42,11 @@ int  setting_get(const char *file, const char *key, Setting *out);
 int  setting_put(const char *file, const char *key, const char *value);      // value as it stands in the file: true, 1.5, or a text (then text = 1 adds the quotes)
 int  setting_presses(const Setting *s);                      // it does something: the mod does it when it is switched on, and switches it off again itself
 int  setting_text(const char *file, const char *key, const char *text);
+
+// The tabs on the side of the menu, in DoggoLoader/tabs.txt. 0: none. "": one of its own. Else the name of the tab that it shares with other mods
+#define DOGGOS "Doggo mods"
+int  tab_can(const Mod *m);                                  // only the mods of others: the Doggo mods keep their places
+const char *tab_of(const Mod *m);
+void tab_put(const char *file, const char *where);
+void tab_clean(char *name);                                  // takes out what can't be in a name. "" if nothing is left
+void tabs_again(void);                                       // reads the file again

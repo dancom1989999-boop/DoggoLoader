@@ -26,6 +26,7 @@ float game_room(V3 from, Q4 turn, float w, float h, float away);      // how far
 void  game_still(int yes);                                   // you don't walk
 int   game_menu(void);                                       // the game's own menu is open
 void  game_menu_shut(void);
+void  game_quit(void);
 int   hook(void *klass, const char *name, int args, void *mine, void *old);
 
 // what the rest of the game does not get to see of the buttons

@@ -55,13 +55,17 @@ Copy the `.so` file of the mod into `DCIM/AoQMods/mods/` on the headset and star
 ## The menu
 * **Pointing:** with the right hand. **Scrolling:** the right stick, the arrows, or pull the bar between them. You don't walk while the menu is open.
 * **Dock / Float** (at the top): *Dock* puts the menu on your left hand. *Float* puts it in front of you, and you move it by the strip under it.
-* **DoggoLeveling** is always the first mod on the side.
+* **Mods:** everything you have. The switch on the right turns a mod on or off, and pressing the mod opens its settings. At the bottom of a mod's page you can remove it.
+* **Get mods:** new versions at the top, then every mod on the list. **Settings:** of Doggo Loader itself.
+* Below the line every mod with settings has its own tab. **DoggoLeveling** is always the first.
+* **Your own tabs:** under *Mods*, press **Choose** next to *Tabs on the side*. Each mod can have its own tab, no tab, or share a tab with other mods. **New tab** makes one with a name you choose, then pick that name for other mods too, with the arrows. Opening it shows all its mods and their pages. DoggoLeveling and the other Doggo mods always keep their places.
+* **Close game:** changes are there when you start the game again. The button is green when something waits for that.
 * Something that a mod does when you press it, like spawning a titan, has a **Run** button on the mod's page.
 
 ## Updates
 Doggo Loader loads its own new versions by itself while you play. You have them the next time you start the game. If a new version does not start, the one before comes back. You can switch this off in *Settings*.
 
-DoggoLeveling, Doggo Maps and Doggo Bosses come by themselves the first time only. Doggo Loader does not update them by itself: DoggoLeveling opens its own window when there is a new version. You can still press *Update* for them on the page *Updates*.
+DoggoLeveling, Doggo Maps and Doggo Bosses come by themselves the first time only. Doggo Loader does not update them by itself: DoggoLeveling opens its own window when there is a new version. You can still press *Update* for them under *Get mods*.
 
 ## If it doesn't work
 * **The game does not install:** the normal game is still on the headset. Do step 3 of option 1 first.
@@ -71,6 +75,8 @@ DoggoLeveling, Doggo Maps and Doggo Bosses come by themselves the first time onl
 To remove Doggo Loader from Treyo's game, delete `libdoggo_loader.so` from `DCIM/AoQMods/mods/`.
 
 ## For mod makers
+There is a [template with a guide](../template) for your own mod.
+
 [mods.txt](mods.txt) is the list the headset reads. Every download must be https and must match its SHA-256. The source is in [source](source).
 
 The hook code is Android-Inline-Hook by ele7enxxh. Pictures: Font Awesome Free, CC BY 4.0. Letters: Fira Sans and Grenze, SIL Open Font License 1.1.
