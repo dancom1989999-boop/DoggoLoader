@@ -78,7 +78,7 @@ DoggoLeveling and Doggo Maps come by themselves the first time only. Doggo Loade
 Changes to mods happen the next time the game starts. If a new version does not start, the version before comes back.
 
 ## Together with AoQ Mod Manager
-Both can be installed. Then the game's menu has his **Mods** button and no second one: press it, and **Doggo Loader** is a tab in his menu that opens this one. Only one menu is open at a time. With AoQ Mod Manager there, Doggo Loader only updates, removes or switches off mods that it installed itself, and DoggoLeveling with its maps. It never touches AoQ Mod Manager.
+Both can be installed. Then the game's menu has his **Mods** button and no second one: press it, and **Doggo Loader** is a tab in his menu that opens this one. Only one menu is open at a time. The pages that mods make themselves are in both menus. With AoQ Mod Manager there, Doggo Loader only updates, removes or switches off mods that it installed itself, and DoggoLeveling with its maps. It never touches AoQ Mod Manager.
 
 ## Make your own mod
 There is a [template with a guide](template), for PC and for Quest: a small mod that works already, which you change into your own.
