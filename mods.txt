@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.0.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/3b5dd1475b8a4105f4280628d455333d06a45f66/DoggoLeveling-2.0.0.zip
-sha256 = 70e8806fd386a936d6c0b1a044b4f37c482c7956ff76510a50decab0548a7853
-size = 45471900
+version = 2.0.1
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/40504f2eb2a74200a73268931d08b69b87e994b3/DoggoLeveling-2.0.1.zip
+sha256 = 03655d907709610948574a4a81090afc4f7d3e6f1ac4e41bc4a71c26f4d9e40e
+size = 45469085
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = New game Fight for Shiganshina, a new Rod Reiss fight, Deep Caverns 4 times bigger, titans walk around things.
+news = Thunder spears do 1,000 damage, a hard Armoured Titan, and fixes for the start house and the menu.
 
 [doggo.aoq.maps]
 name = Doggo Maps
