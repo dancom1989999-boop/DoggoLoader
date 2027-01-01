@@ -49,6 +49,7 @@ int main(void)
     IS(mod_switch("libabc.so", 1) && !strcmp(get(MODS "libabc.so"), "abc") && mod_remove("libabc.so") && !strcmp(get(OWN "backup/libabc.so"), "abc") && !mod_remove("libabc.so"), "on, and gone");
     char v[16];
     version_of(LEVELING, v, sizeof v); IS(!strcmp(v, "1.95.0"), "version"); version_of("libnone.so", v, sizeof v); IS(!*v, "none"); version_of(SELF, v, sizeof v); IS(!strcmp(v, VERSION), "own");
+    { FILE *g = fopen(MODS "doggobosses.pak", "wb"); char w[20]; fwrite("DGBP\1\0\0\0" "1.98.0\0\0\0\0\0\0\0\0\0\0", 1, 24, g); fclose(g); version_of("doggobosses.pak", w, sizeof w); IS(!strcmp(w, "1.98.0"), "the version of Doggo Bosses: %s", w); remove(MODS "doggobosses.pak"); }
     FILE *f = fopen(MODS "doggomaps.pak", "wb"); fwrite("DGMP\1\0\0\0" "1.86.0\0\0\0\0\0\0\0\0\0\0", 1, 24, f); fclose(f); version_of("doggomaps.pak", v, sizeof v); IS(!strcmp(v, "1.86.0"), "maps %s", v);
     // a new version that starts
     Item i = { .file = LEVELING, .version = "1.97.0" };

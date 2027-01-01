@@ -385,7 +385,7 @@ void version_of(const char *file, char *out, size_t n)
     char h[24] = "";
     FILE *f = fopen(p, "rb");
     if (f) { if (fread(h, 1, 24, f) != 24) *h = 0; fclose(f); }
-    if (!memcmp(h, "DGMP", 4)) snprintf(out, n, "%.15s", h + 8); else snprintf(out, n, "0.0");
+    if (!memcmp(h, "DGMP", 4) || !memcmp(h, "DGBP", 4)) snprintf(out, n, "%.15s", h + 8); else snprintf(out, n, "0.0");
 }
 
 // ---- what is new, bad, and known: a line for each, with tabs ----

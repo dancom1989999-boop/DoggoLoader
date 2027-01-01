@@ -9,7 +9,7 @@ A mod manager inside Attack on Quest 0.5.0 on the Meta Quest: get mods, update t
 **Credit:** the idea comes from [AoQ-Modloader](https://github.com/TreyoDev/AoQ-Modloader) by **Treyo (TreyoDev)**. Doggo Loader is its own mod with its own code. `modapi.h`, which his loader offers to all mods, and the hook files come from his project.
 
 ## Install
-Pick one. Both get DoggoLeveling and its maps by themselves the first time. After that DoggoLeveling asks you in the game when there is a new version.
+Pick one. Both get DoggoLeveling, its maps and its bosses by themselves the first time. After that DoggoLeveling asks you in the game when there is a new version.
 
 * **Option 1: the patched game.** The easiest: Doggo Loader is in it already.
 * **Option 2: Treyo's patched game.** If you have it and want to keep his loader.
@@ -25,7 +25,7 @@ You need [SideQuest](https://sidequestvr.com) on your PC, and a cable to your he
 4. Drag `AoQ-0.5.0-Doggo.apk` onto the SideQuest window.
 5. Did you make a backup? Go back to **Currently Installed Apps**, find *Attack on Quest* and choose **Restore Game Data**.
 6. Start the game with Wi-Fi on, and **allow storage** when it asks.
-7. Play until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
+7. Play until it says that the mods are ready. That is about 150 MB, so it can take a few minutes.
 8. Close the game fully and start it again. Done!
 
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or press **Mods** (the button with the paw, under Scores) in the game's menu.
@@ -37,7 +37,7 @@ Attack on Quest is made by AoQ, not by me. The original is on [itch.io](https://
 2. Start the game once and allow storage. Close it.
 3. **[Download libdoggo_loader.so](../../../raw/main/quest/libdoggo_loader.so)**.
 4. Connect the headset with SideQuest or a USB cable, and copy the file into `DCIM/AoQMods/mods/`.
-5. Start the game with Wi-Fi on. Play until it says that the mods are ready. That is about 140 MB, so it can take a few minutes.
+5. Start the game with Wi-Fi on. Play until it says that the mods are ready. That is about 150 MB, so it can take a few minutes.
 6. Close the game fully and start it again. Done!
 
 **Open the menu:** hold **X**: DoggoLeveling opens, and Doggo Loader next to it. Or in Treyo's menu: *Mods*, *Configure Mods*, *Doggo Loader*, switch on **OpenMenu**.
@@ -54,7 +54,7 @@ Copy the `.so` file of the mod into `DCIM/AoQMods/mods/` on the headset and star
 ## Updates
 Doggo Loader loads its own new versions by itself while you play. You have them the next time you start the game. If a new version does not start, the one before comes back. You can switch this off in *Settings*.
 
-DoggoLeveling and Doggo Maps come by themselves the first time only. Doggo Loader does not update them by itself: DoggoLeveling opens its own window when there is a new version. You can still press *Update* for them on the page *Updates*.
+DoggoLeveling, Doggo Maps and Doggo Bosses come by themselves the first time only. Doggo Loader does not update them by itself: DoggoLeveling opens its own window when there is a new version. You can still press *Update* for them on the page *Updates*.
 
 ## If it doesn't work
 * **The game does not install:** the normal game is still on the headset. Do step 3 of option 1 first.
