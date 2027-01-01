@@ -135,7 +135,7 @@ float game_room(V3 from, Q4 turn, float w, float h, float away)
         void *a[] = { &from, &way, hit, &far, &layers, &no_triggers }, *r = il2_call(m_ray, 0, a);
         if (r && UNBOX(r, unsigned char) && hit[7] > .25f) near = fminf(near, away * hit[7] / far);
     }
-    return near;
+    return fmaxf(near, away * .7f);                          // never small and right in your face: rather a bit into the wall
 }
 static uint32_t h_pc;
 static double next_pc;

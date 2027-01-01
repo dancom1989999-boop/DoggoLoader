@@ -9,23 +9,23 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 1.99.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/a65ed03072a850afe606178863366e24bb68f7cd/DoggoLeveling-1.99.0.zip
-sha256 = 22cd69c83e130859a64238697e221a09159ef793687e401b7cfb04ddedbf6611
-size = 45424693
+version = 1.99.1
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/f2740056e7fa51eec8ce43304f1a0cc0e43ea73e/DoggoLeveling-1.99.1.zip
+sha256 = c6fe1bef6009b1d029ec88b3acaac3710b78b4876b40ae14c977651a24fc33d2
+size = 45425202
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Thunder spears made new: at your hips, grip twice to fire, 3 on each side.
+news = Thunder spears one at a time, the Colossal throws houses, Rod Reiss at the wall.
 
 [doggo.aoq.maps]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 1.86.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/59e0749996eb56b355437ea080512a1eb9862934/DoggoMaps-1.86.1.zip
-sha256 = 4f85caa10bcb8cb57311d42cf008a5a94de00ab95594712e79bf733ab11c45bb
-size = 69689199
+version = 1.86.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/f2740056e7fa51eec8ce43304f1a0cc0e43ea73e/DoggoMaps-1.86.2.zip
+sha256 = 002ae8495c3484230bb0aa2d2c39b150ff564316f59046e81d2e919263d385c7
+size = 69690078
 dll = DoggoMaps.dll
 needs = doggo.aoq.leveling>=1.84.0
 comes = yes
@@ -35,9 +35,9 @@ updatesitself = yes
 name = Doggo Loader
 author = doggo
 about = Get mods, keep them up to date and change their settings in the game.
-version = 1.5.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.5.0.zip
-sha256 = 1f61a9af000e6f2ed8f17d856231d6a91b05537183ce7818664098a43d240748
-size = 3143914
+version = 1.5.1
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLoader/main/DoggoLoader-1.5.1.zip
+sha256 = 26b1d4a65066df9a8ad0d143856d46716f6a92ea615e0db3eca84bcf2946014c
+size = 3145842
 dll = DoggoLoader.dll
-news = Buttons that do something, like Summon a titan, are buttons now and not switches. Mods open with their own pages, like in AoQ Mod Manager, and numbers have a slider.
+news = The menu no longer opens small and right in your face, and on your hand it and the pointer stay with you while you move.

@@ -577,6 +577,7 @@ static void on_hand(float how)
     void *eye = game_eyes(), *tr = board_tr();
     if (!eye || !tr || !game_hand(0, &h, &q)) return;
     size_ = my.dock_size;
+    if (how >= 1) game_with(tr, eye);                        // a part of what you move with: it does not lag behind when you fly or walk, only the shaking of the hand is smoothed
     V3 at = vup(h, H / 2000 * size_ + .09f), was = game_pos(tr), e = game_pos(eye);
     V3 now = vlerp(was, at, how);
     game_scale(tr, (V3){ size_, size_, size_ });
@@ -617,8 +618,8 @@ static int aim(float *x, float *y, int *click)
     if (t < 0 || t > 6 || *x < -20 || *y < -20 || *x > board.w + 20 || *y > board.h + 20) { point_away(); return 0; }
     pointing = 1;
     hand_far = t;
-    if (!board_there(&dot)) { board_start(); board_box(0, 0, 26, 26, 13, INK); board_box(4, 4, 18, 18, 9, BRASS); board_show(&dot, "DoggoLoader_Pointer", 26, 26, 620, 0); }
-    if (!board_there(&beam)) { board_start(); board_box(0, 0, 1000, 3, 0, BRASS); board_show(&beam, "DoggoLoader_Beam", 1000, 3, 615, 0); }
+    if (!board_there(&dot)) { board_start(); board_box(0, 0, 26, 26, 13, INK); board_box(4, 4, 18, 18, 9, BRASS); board_show(&dot, "DoggoLoader_Pointer", 26, 26, 620, 0); game_with(go_transform(il2_held(dot.go)), game_eyes()); }
+    if (!board_there(&beam)) { board_start(); board_box(0, 0, 1000, 3, 0, BRASS); board_show(&beam, "DoggoLoader_Beam", 1000, 3, 615, 0); game_with(go_transform(il2_held(beam.go)), game_eyes()); }      // they move with you too
     void *p = go_transform(il2_held(dot.go)), *b = go_transform(il2_held(beam.go));
     game_scale(p, (V3){ size_, size_, size_ });
     game_place(p, vadd(hand_at, vmul(hand_way, t - .004f)), q);
