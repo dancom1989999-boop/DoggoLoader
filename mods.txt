@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.3.2
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/ead5cb4d92618df7093d27609cbd718b7c3738d8/DoggoLeveling-2.3.2.zip
-sha256 = a3158d2fd7195ce1cbe44a04ab076826694952ff4bf00edb89125ce90f8dc954
-size = 60539883
+version = 2.3.3
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/5cb44ecd6f9b4dea74d371c9475683914abe0e7f/DoggoLeveling-2.3.3.zip
+sha256 = f77c9a58a173860475aa44885c594dfeef389a3ee0b5fea50d61704d07baa2e1
+size = 60540298
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Every flare near you kills, yours too, like the PvP of the game. Better maps, bosses and titans start on.
+news = Shoot yourself with your flare and you die. The single player leaderboard shows names again.
 
 [doggo.aoq.maps]
 name = Doggo Maps
