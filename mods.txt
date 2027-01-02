@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.4.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/a368fa1d1bee3f288a9fbfe5a48c1586c9f69f51/DoggoLeveling-2.4.1.zip
-sha256 = b82e6b8da0d1325d1b16263d28ea6bb51962119726feb8274c8c81fdd99ae7ae
-size = 69243032
+version = 2.4.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/b7d8b073e58f38dae57b77a33a1acdab9e702d65/DoggoLeveling-2.4.2.zip
+sha256 = 3c6b3f2e49e1e27f3701cfe2ab5651ca13bce4cccbd3893b1d816758b4037d4d
+size = 69243221
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = The avatar mirror stands in a better place on every map. Wear many accessories at once, lots of new looks.
+news = The avatar mirror in servers: your hooks stay in while you choose.
 
 [doggo.aoq.maps]
 name = Doggo Maps
