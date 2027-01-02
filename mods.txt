@@ -9,23 +9,23 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.3.3
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/5cb44ecd6f9b4dea74d371c9475683914abe0e7f/DoggoLeveling-2.3.3.zip
-sha256 = f77c9a58a173860475aa44885c594dfeef389a3ee0b5fea50d61704d07baa2e1
-size = 60540298
+version = 2.4.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/24abc2d98abb21d04ce720a4080c706deee66fb9/DoggoLeveling-2.4.0.zip
+sha256 = 9db3b898b3a3d132263f55f4640b90856a39cb488d9ea73b14bf5ef98e4d79e0
+size = 69243294
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Shoot yourself with your flare and you die. The single player leaderboard shows names again.
+news = The avatar mirror is bigger and in every server too. Wear many accessories at once. Lots of new hairs, eyes, faces and outfits.
 
 [doggo.aoq.maps]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 2.3.2
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/ead5cb4d92618df7093d27609cbd718b7c3738d8/DoggoMaps-2.3.2.zip
-sha256 = e45910ac781d35025f27df947f5153629849bd8a9b923e40092b9aed26e3ff29
-size = 79570798
+version = 2.4.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/24abc2d98abb21d04ce720a4080c706deee66fb9/DoggoMaps-2.4.0.zip
+sha256 = 77c7a0a6279864bd23f3482445d4fe3a5d6561200b7d2bda0719826c4fb80af4
+size = 79570761
 dll = DoggoMaps.dll
 needs = doggo.aoq.leveling>=2.3.0
 comes = yes
