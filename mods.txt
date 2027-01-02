@@ -9,25 +9,25 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.2.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/038d8dc2080b689b6012ef893eb64ffcf612109b/DoggoLeveling-2.2.0.zip
-sha256 = ed98835048896cf17076e01cc6d44131b7d6ec2e830fb36c5230ab40abead079
-size = 46318616
+version = 2.3.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/25b6fecb326d56e65bfd19da6cbd89497897f391/DoggoLeveling-2.3.0.zip
+sha256 = fcac6b560d60e448d650ec21c99ba724113e1d28043f36b7998db677352fad71
+size = 60536696
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Boss times with world records, join the servers of friends and clans, and health of each boss stage.
+news = Better titans, more hairs, faces and outfits, deeper caves, and every titan kill counts.
 
 [doggo.aoq.maps]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 1.87.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/3b5dd1475b8a4105f4280628d455333d06a45f66/DoggoMaps-1.87.0.zip
-sha256 = 60f25ea37ace66ba16f800756f633a95953000d7a38862b1b572adaf602a9e3d
-size = 77825835
+version = 2.3.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/25b6fecb326d56e65bfd19da6cbd89497897f391/DoggoMaps-2.3.0.zip
+sha256 = 66a08bbff16a426abde19c9715839ee9fb3df7ecb7b8ca06f3964116d467fae4
+size = 79570754
 dll = DoggoMaps.dll
-needs = doggo.aoq.leveling>=2.0.0
+needs = doggo.aoq.leveling>=2.3.0
 comes = yes
 updatesitself = yes
 
