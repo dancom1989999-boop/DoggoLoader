@@ -9,14 +9,14 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.1.0
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/45ce4223a038d1eb4fa66d677cbaf635fe696e98/DoggoLeveling-2.1.0.zip
-sha256 = b399b150e13448145a164a1f30f135dfb7f27bddf665f974cadabd4bf91a5e94
-size = 45490239
+version = 2.2.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/038d8dc2080b689b6012ef893eb64ffcf612109b/DoggoLeveling-2.2.0.zip
+sha256 = ed98835048896cf17076e01cc6d44131b7d6ec2e830fb36c5230ab40abead079
+size = 46318616
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Friends and clans: see who is online, and make a clan that nobody else can copy.
+news = Boss times with world records, join the servers of friends and clans, and health of each boss stage.
 
 [doggo.aoq.maps]
 name = Doggo Maps

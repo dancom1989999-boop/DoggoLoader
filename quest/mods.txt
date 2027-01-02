@@ -5,10 +5,10 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, bosses, a dungeon, games and more. Hold X to open it.
-version = 2.1.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/4e85b28198d9ea8cde3c1ef3cc0cd207251271d6/libdoggoleveling.so
-sha256 = 9309ab05975b1677caf5edf8d085055a5ed56cb839c3133784d6915c2f2bf7fa
-size = 52495524
+version = 2.2.0
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling-Quest/a163841d89dd2300b146e11b804526b18761dffc/libdoggoleveling.so
+sha256 = 04e6a5681ae0a96b7c6c8a3cbaf4162a17dc2ac95b083dbed702f34d6bd1eff6
+size = 53424912
 comes = yes
 
 [doggomaps.pak]
