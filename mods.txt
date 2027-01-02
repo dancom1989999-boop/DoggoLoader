@@ -9,23 +9,23 @@
 name = DoggoLeveling
 author = doggo
 about = Levels, coins, perks, awards, bosses, a dungeon, games and more.
-version = 2.3.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/744ea2cab3971a1a41223bbec005dbf589867c64/DoggoLeveling-2.3.1.zip
-sha256 = 843be8cbcb805ae2edbbab125649e333105a2206da582d6218b7ad0b9a0c236d
-size = 60539621
+version = 2.3.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/ead5cb4d92618df7093d27609cbd718b7c3738d8/DoggoLeveling-2.3.2.zip
+sha256 = a3158d2fd7195ce1cbe44a04ab076826694952ff4bf00edb89125ce90f8dc954
+size = 60539883
 dll = DoggoLeveling.dll
 comes = yes
 updatesitself = yes
-news = Better maps, bosses and titans start on. Quest: better titans work and the caves have dark mist.
+news = Every flare near you kills, yours too, like the PvP of the game. Better maps, bosses and titans start on.
 
 [doggo.aoq.maps]
 name = Doggo Maps
 author = doggo
 about = The better maps of DoggoLeveling.
-version = 2.3.1
-url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/744ea2cab3971a1a41223bbec005dbf589867c64/DoggoMaps-2.3.1.zip
-sha256 = 06a04cd2d51deab69ba367913883aaa9d1f4676c114a9311d9d514966be08dfa
-size = 79570711
+version = 2.3.2
+url = https://raw.githubusercontent.com/dancom1989999-boop/DoggoLeveling/ead5cb4d92618df7093d27609cbd718b7c3738d8/DoggoMaps-2.3.2.zip
+sha256 = e45910ac781d35025f27df947f5153629849bd8a9b923e40092b9aed26e3ff29
+size = 79570798
 dll = DoggoMaps.dll
 needs = doggo.aoq.leveling>=2.3.0
 comes = yes
